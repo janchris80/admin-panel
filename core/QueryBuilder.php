@@ -2,6 +2,8 @@
 
 namespace Core;
 
+use PDO;
+
 class QueryBuilder
 {
     protected $table;
@@ -17,31 +19,21 @@ class QueryBuilder
 
     public function where($column, $operator, $value)
     {
-        if (empty($this->query)) {
-            $this->query = "SELECT * FROM {$this->table} WHERE {$column} {$operator} ?";
-        } else {
-            $this->query .= " AND {$column} {$operator} ?";
-        }
+        $this->query .= empty($this->query)
+            ? "SELECT * FROM {$this->table} WHERE {$column} {$operator} ?"
+            : " AND {$column} {$operator} ?";
         $this->bindings[] = $value;
         return $this;
     }
 
     public function get()
     {
-        // Use the Database class to execute the query
+        // If no query has been set, create a default SELECT query
+        if (empty($this->query)) {
+            $this->query = "SELECT * FROM {$this->table}";
+        }
+
         $stmt = $this->database->query($this->query, $this->bindings);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function orderBy($column, $direction = 'ASC')
-    {
-        $this->query .= " ORDER BY {$column} {$direction}";
-        return $this;
-    }
-
-    public function limit($count)
-    {
-        $this->query .= " LIMIT {$count}";
-        return $this;
     }
 }

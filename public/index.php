@@ -3,8 +3,15 @@
 require_once '../autoload.php';
 
 use Core\Router;
-use App\Providers\AppServiceProvider;
+use Core\ExceptionHandler;
+use Core\Env;
 
+// Load the .env file
+try {
+    Env::load(__DIR__ . '/../.env');
+} catch (Exception $e) {
+    throw new Exception($e->getMessage());
+}
 
 $router = new Router();
 
@@ -12,8 +19,12 @@ $router = new Router();
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-// Bootstrap the application
-AppServiceProvider::bootstrap();
+
+// Register the global exception handler
+set_exception_handler(function ($e) {
+    $handler = new ExceptionHandler();
+    $handler->handle($e);
+});
 
 // Load web routes safely
 $webRoutes = require_once '../routes/web.php';
@@ -22,14 +33,6 @@ if (is_callable($webRoutes)) {
 } else {
     die("Error: Web routes file did not return a valid callable function.");
 }
-
-//// Load API routes safely
-//$apiRoutes = require_once '../routes/api.php';
-//if (is_callable($apiRoutes)) {
-//    $apiRoutes($router);
-//} else {
-//    die("Error: API routes file did not return a valid callable function.");
-//}
 
 // Get the requested URI
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
