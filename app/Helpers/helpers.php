@@ -23,3 +23,8 @@ function request(): Request
 
     return $request;
 }
+
+function view(string $path, array $data = [], $layout = 'layouts/main'): string
+{
+    return Helper::view($path, $data, $layout);
+}

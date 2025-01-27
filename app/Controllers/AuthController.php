@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\User;
 use Core\Controller;
 use Core\Request;
 
@@ -22,6 +23,50 @@ class AuthController extends Controller
         return $this->view('auth.login');
     }
 
+    public function showRegistrationForm()
+    {
+        return $this->view('auth.register');
+    }
+
+    public function register(Request $request)
+    {
+        // Retrieve form inputs
+        $email = $request->input('email');
+        $password = $request->input('password');
+        $name = $request->input('name');
+        $role = $request->input('role');
+
+        if (!$role) {
+            return $this->view('auth.register', [
+                'error' => 'Role is required.'
+            ]);
+        }
+
+        if (!$name) {
+            return $this->view('auth.register', [
+                'error' => 'Name is required.'
+            ]);
+        }
+
+        if (!$email) {
+            return $this->view('auth.register', [
+                'error' => 'Email is required.'
+            ]);
+        }
+
+        $userModel = new User();
+        $user = $userModel->create([
+            'name' => $name,
+            'password' => password_hash($password, PASSWORD_DEFAULT),
+            'email' => $email,
+            'role' => $role,
+        ]);
+
+        $request->sessionPut('user', $user);
+
+        $this->redirect('/');
+    }
+
     /**
      * Handle an incoming login request (POST /login).
      */
@@ -39,17 +84,13 @@ class AuthController extends Controller
             ]);
         }
 
-        // Example: Check the database for matching user
-        // In a real app, you'd query your User model here.
-        // For demo, assume the correct email/pass is test@example.com / password
-        if ($email === 'test@example.com' && $password === 'secret') {
-            // Typically you’d store just the user ID or unique identifier
-            $_SESSION['user'] = [
-                'email' => $email,
-                'role' => 'admin' // or something from database
-            ];
+        $userModel = new User();
+        $user = $userModel->getUserByEmail($email);
 
-            // Redirect to a protected page or dashboard
+        if ($user && password_verify($password, $user['password'])) {
+            unset($user['password']);
+            $request->sessionPut('user', $user);
+
             $this->redirect('dashboard');
         }
 

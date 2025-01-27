@@ -3,6 +3,8 @@
 require_once '../autoload.php';
 
 use Core\Router;
+use App\Providers\AppServiceProvider;
+
 
 $router = new Router();
 
@@ -10,6 +12,8 @@ $router = new Router();
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
+// Bootstrap the application
+AppServiceProvider::bootstrap();
 
 // Load web routes safely
 $webRoutes = require_once '../routes/web.php';
