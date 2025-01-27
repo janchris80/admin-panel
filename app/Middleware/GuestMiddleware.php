@@ -6,7 +6,7 @@ class GuestMiddleware implements MiddlewareInterface
 {
     public function handle($request, \Closure $next)
     {
-        if (isset($_SESSION['user'])) {
+        if ($request->isAuthenticated()) {
             redirect('/dashboard');
         }
 

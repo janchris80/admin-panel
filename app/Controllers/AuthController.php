@@ -4,15 +4,12 @@ namespace App\Controllers;
 
 use App\Models\User;
 use Core\Controller;
+use Core\ErrorHandler;
 use Core\Request;
+use Exception;
 
 class AuthController extends Controller
 {
-    public function __construct()
-    {
-
-    }
-
     /**
      * Show the login form (GET /login).
      */
@@ -30,74 +27,72 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        // Retrieve form inputs
-        $email = $request->input('email');
-        $password = $request->input('password');
-        $name = $request->input('name');
-        $role = $request->input('role');
-
-        if (!$role) {
-            return $this->view('auth.register', [
-                'error' => 'Role is required.'
+        try {
+            // Validate form inputs
+            $request->validate([
+                'name' => 'required|min:3|max:50',
+                'email' => 'required|email',
+                'password' => 'required|min:6',
+                'role' => 'required'
             ]);
-        }
 
-        if (!$name) {
-            return $this->view('auth.register', [
-                'error' => 'Name is required.'
+            // Check if the email is already registered
+            $userModel = new User();
+            if ($userModel->getUserByEmail($request->input('email'))) {
+                throw new Exception('The email is already registered.');
+            }
+
+            // Create the user
+            $user = $userModel->create([
+                'name' => $request->input('name'),
+                'email' => $request->input('email'),
+                'password' => password_hash($request->input('password'), PASSWORD_DEFAULT),
+                'role' => $request->input('role'),
             ]);
+
+            // Store the user in the session
+            $request->sessionPut('user', $user);
+
+            // Redirect to the homepage
+            $this->redirect('/');
+        } catch (Exception $e) {
+            // Use ErrorHandler to dynamically format errors
+            $errors = ErrorHandler::format($e->getMessage());
+
+            return $this->view('auth.register', compact('errors'));
         }
-
-        if (!$email) {
-            return $this->view('auth.register', [
-                'error' => 'Email is required.'
-            ]);
-        }
-
-        $userModel = new User();
-        $user = $userModel->create([
-            'name' => $name,
-            'password' => password_hash($password, PASSWORD_DEFAULT),
-            'email' => $email,
-            'role' => $role,
-        ]);
-
-        $request->sessionPut('user', $user);
-
-        $this->redirect('/');
     }
 
-    /**
-     * Handle an incoming login request (POST /login).
-     */
     public function login(Request $request)
     {
-        // Retrieve form inputs
-        $email = $request->input('email');
-        $password = $request->input('password');
-
-        // Validate form data (simple example)
-        if (empty($email) || empty($password)) {
-            // Return the login form with an error
-            return $this->view('auth.login', [
-                'error' => 'Please fill out all fields.'
+        try {
+            // Validate form inputs
+            $request->validate([
+                'email' => 'required|email',
+                'password' => 'required|min:6'
             ]);
-        }
 
-        $userModel = new User();
-        $user = $userModel->getUserByEmail($email);
+            // Find the user by email
+            $userModel = new User();
+            $user = $userModel->getUserByEmail($request->input('email'));
 
-        if ($user && password_verify($password, $user['password'])) {
+            // Verify credentials
+            if (!$user || !password_verify($request->input('password'), $user['password'])) {
+                throw new Exception('Invalid credentials.');
+            }
+
+            // Store the user in the session
             unset($user['password']);
             $request->sessionPut('user', $user);
 
-            $this->redirect('dashboard');
-        }
+            // Redirect to the dashboard
+            $this->redirect('/dashboard');
+        } catch (Exception $e) {
+            // Use ErrorHandler to dynamically format errors
+            $errors = ErrorHandler::format($e->getMessage());
 
-        // If credentials are invalid
-        return $this->view('auth.login', [
-            'error' => 'Invalid credentials.'
-        ]);
+            return $this->view('auth.login', compact('errors'));
+        }
     }
 
     /**

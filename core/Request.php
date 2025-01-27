@@ -2,6 +2,9 @@
 
 namespace Core;
 
+use App\Models\User;
+use Exception;
+
 class Request
 {
     protected array $data = [];
@@ -21,8 +24,7 @@ class Request
         $this->method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $this->uri = $_SERVER['REQUEST_URI'] ?? '/';
         $this->query = $_GET ?? [];
-
-        $this->data = array_merge($this->data, $_POST);
+        $this->data = array_merge($_POST, $this->data);
 
         if (in_array($this->method, ['PUT', 'PATCH', 'DELETE'])) {
             parse_str(file_get_contents('php://input'), $inputData);
@@ -30,15 +32,14 @@ class Request
         }
 
         $this->files = $_FILES ?? [];
-
         $parsedUrl = parse_url($this->uri) ?: [];
         $path = $parsedUrl['path'] ?? '/';
         $trimmedPath = trim($path, '/');
         $this->segments = $trimmedPath === '' ? [] : explode('/', $trimmedPath);
-
         $this->headers = $this->parseHeaders();
     }
 
+    // Return input data by key or all data
     public function input(string $key, $default = null)
     {
         return $this->data[$key] ?? $default;
@@ -188,9 +189,19 @@ class Request
         unset($_SESSION[$key]);
     }
 
-    public function user()
+    public function user(): ?User
     {
-        return $this->sessionGet('user');
+        $userData = $this->sessionGet('user');
+
+        if (is_array($userData)) {
+            $userModel = new User();
+            foreach ($userData as $key => $value) {
+                $userModel->{$key} = $value; // Dynamically assign properties
+            }
+            return $userModel;
+        }
+
+        return null; // No authenticated user
     }
 
     public function isAuthenticated(): bool
@@ -299,5 +310,42 @@ class Request
             }
         }
         return $headers;
+    }
+
+    public function validate(array $rules): void
+    {
+        $errors = [];
+        $data = $this->all();
+
+        foreach ($rules as $field => $fieldRules) {
+            $fieldRules = explode('|', $fieldRules);
+
+            foreach ($fieldRules as $rule) {
+                if ($rule === 'required' && empty($data[$field])) {
+                    $errors[$field][] = "{$field} is required.";
+                } elseif ($rule === 'email' && !filter_var($data[$field] ?? '', FILTER_VALIDATE_EMAIL)) {
+                    $errors[$field][] = "{$field} must be a valid email address.";
+                } elseif (str_starts_with($rule, 'min:')) {
+                    $min = (int)explode(':', $rule)[1];
+                    if (strlen($data[$field] ?? '') < $min) {
+                        $errors[$field][] = "{$field} must be at least {$min} characters.";
+                    }
+                } elseif (str_starts_with($rule, 'max:')) {
+                    $max = (int)explode(':', $rule)[1];
+                    if (strlen($data[$field] ?? '') > $max) {
+                        $errors[$field][] = "{$field} must not exceed {$max} characters.";
+                    }
+                } elseif (str_starts_with($rule, 'regex:')) {
+                    $pattern = substr($rule, 6);
+                    if (!preg_match($pattern, $data[$field] ?? '')) {
+                        $errors[$field][] = "{$field} format is invalid.";
+                    }
+                }
+            }
+        }
+
+        if (!empty($errors)) {
+            throw new Exception(json_encode($errors, JSON_THROW_ON_ERROR));
+        }
     }
 }

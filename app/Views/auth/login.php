@@ -2,9 +2,15 @@
 $title = 'Login';
 ?>
 
-<h2>Login</h2>
-<?php if (!empty($error)): ?>
-    <p style="color: red;"><?php echo $error; ?></p>
+<h1>Login</h1>
+<?php if (!empty($errors)): ?>
+    <ul style="color: red;">
+        <?php foreach ($errors as $messages): ?>
+            <?php foreach ($messages as $message): ?>
+                <li><?= htmlspecialchars($message) ?></li>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </ul>
 <?php endif; ?>
 
 <form method="POST" action="/login">

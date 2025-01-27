@@ -6,6 +6,7 @@ class Model
 {
     protected static $table; // The table name
     protected static $database; // Singleton Database instance
+    protected array $attributes = []; // Store dynamic properties here
 
     public static function getDatabase()
     {
@@ -28,6 +29,12 @@ class Model
     public static function find($id)
     {
         return static::query()->where('id', '=', $id)->get()[0] ?? null;
+    }
+
+    public static function where($column, $operator, $value)
+    {
+        // Call the query builder directly for "where"
+        return static::query()->where($column, $operator, $value);
     }
 
     public static function validate(array $data): array
@@ -112,5 +119,15 @@ class Model
     {
         $query = "DELETE FROM " . static::$table . " WHERE id = ?";
         return static::getDatabase()->query($query, [$id]);
+    }
+
+    public function __get($name)
+    {
+        return $this->attributes[$name] ?? null;
+    }
+
+    public function __set($name, $value)
+    {
+        $this->attributes[$name] = $value;
     }
 }

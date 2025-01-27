@@ -3,8 +3,14 @@ $title = 'Register';
 ?>
 
 <h2>Resister</h2>
-<?php if (!empty($error)): ?>
-    <p style="color: red;"><?php echo $error; ?></p>
+<?php if (!empty($errors)): ?>
+    <ul style="color: red;">
+        <?php foreach ($errors as $field => $messages): ?>
+            <?php foreach ($messages as $message): ?>
+                <li><?= htmlspecialchars($message) ?></li>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </ul>
 <?php endif; ?>
 
 <form method="POST" action="/register">

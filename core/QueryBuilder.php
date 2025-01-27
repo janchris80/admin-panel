@@ -36,4 +36,11 @@ class QueryBuilder
         $stmt = $this->database->query($this->query, $this->bindings);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function first()
+    {
+        $this->query .= " LIMIT 1";
+        $stmt = $this->database->query($this->query, $this->bindings);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }
