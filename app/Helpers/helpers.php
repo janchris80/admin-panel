@@ -1,0 +1,25 @@
+<?php
+
+use App\Helpers\Helper;
+use Core\Request;
+
+function abort($statusCode, $message = ''): void
+{
+    Helper::abort($statusCode, $message);
+}
+
+function redirect(string $url, int $statusCode = 302, string $message = null): void
+{
+    Helper::redirect($url, $statusCode, $message);
+}
+
+function request(): Request
+{
+    static $request = null;
+
+    if ($request === null) {
+        $request = new Request();
+    }
+
+    return $request;
+}

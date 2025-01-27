@@ -1,12 +1,37 @@
 <?php
-require_once '../core/Router.php';
+
+require_once '../autoload.php';
+
+use Core\Router;
 
 $router = new Router();
-$router->add('/', 'AuthController', 'login');
-$router->add('/login', 'AuthController', 'login');
-$router->add('/register', 'AuthController', 'register');
-$router->add('/logout', 'AuthController', 'logout');
 
+// Start session globally
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Load web routes safely
+$webRoutes = require_once '../routes/web.php';
+if (is_callable($webRoutes)) {
+    $webRoutes($router);
+} else {
+    die("Error: Web routes file did not return a valid callable function.");
+}
+
+//// Load API routes safely
+//$apiRoutes = require_once '../routes/api.php';
+//if (is_callable($apiRoutes)) {
+//    $apiRoutes($router);
+//} else {
+//    die("Error: API routes file did not return a valid callable function.");
+//}
+
+// Get the requested URI
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$router->dispatch($requestUri);
-?>
+
+// Dispatch and capture the output from the controller
+$response = $router->dispatch($requestUri);
+
+// Output the final rendered content
+echo $response;
