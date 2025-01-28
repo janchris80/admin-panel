@@ -12,15 +12,21 @@ class Database
 
     private function __construct()
     {
+        // Retrieve database connection settings (could be from environment variables or config files)
+        $dbHost = Env::get('DB_HOST');
+        $dbName = Env::get('DB_NAME');
+        $dbUser = Env::get('DB_USER');
+        $dbPass = Env::get('DB_PASS');
+
         try {
             $this->pdo = new PDO(
-                "mysql:host=" . Env::get('DB_HOST', '127.0.0.1') . ";dbname=" . Env::get('DB_NAME'),
-                Env::get('DB_USER', 'root'),
-                Env::get('DB_PASS', '')
+                "mysql:host=$dbHost;dbname=$dbName",
+                $dbUser,
+                $dbPass
             );
             $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (\PDOException $e) {
-            die("Database connection failed: " . $e->getMessage());
+            throw new \PDOException($e->getMessage(), (int)$e->getCode());
         }
     }
 

@@ -1,12 +1,13 @@
 {
-    "require": {
-        "symfony/var-dumper": "^7.2",
-      "ext-pdo": "*"
-    },
-    "autoload": {
-        "psr-4": {
-            "Core\\": "core",
-            "App\\": "app/"
-        }
+  "require": {
+    "symfony/var-dumper": "^7.2",
+    "ext-pdo": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Migrations\\": "migrations/",
+      "Core\\": "core",
+      "App\\": "app/"
     }
+  }
 }

@@ -3,36 +3,39 @@
 namespace App\Controllers;
 
 use Core\Controller;
-use Core\Request;
 
 class UserController extends Controller
 {
-
     public function index()
     {
-        return "Displaying all users";
+        // Code to show all User records
+        return $this->view('user.index');
     }
 
-    public function store(Request $request)
+    public function create()
     {
-        $name = $request->input('name');
-        return "Creating a user with name: $name";
+        // Code to show create form
+        return $this->view('user.create');
     }
 
-    public function update(Request $request, $id)
+    public function store()
     {
-        $name = $request->input('name');
-        return "Updating user $id with name: $name";
+        // Code to store new User record
     }
 
-    public function patch(Request $request, $id)
+    public function edit($id)
     {
-        $email = $request->input('email');
-        return "Partially updating user $id with email: $email";
+        // Code to show edit form
+        return $this->view('user.edit');
+    }
+
+    public function update($id)
+    {
+        // Code to update User record
     }
 
     public function destroy($id)
     {
-        return "Deleting user with ID: $id";
+        // Code to delete User record
     }
 }

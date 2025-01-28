@@ -1,6 +1,6 @@
 <?php
-$active = "permissions";
-$title = 'Permissions | Imagine Web LLC';
+$active = 'permission'; 
+$title = 'Permission | Imagine Web LLC'; 
 ?>
 
-<h1 class="underline text-lg font-bold text-primary">Permissions</h1>
+<h1 class='underline text-lg font-bold text-primary'>Permissions</h1>

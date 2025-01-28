@@ -37,6 +37,7 @@ return function (Router $router) {
         $router->get('/permission', PermissionController::class, 'index');
         $router->get('/migration-panel', MigrationPanelController::class, 'index');
         $router->get('/backup', BackupsController::class, 'index');
+        $router->get('/logout', AuthController::class, 'logout');
 
         $router->group(['middleware' => [AdminMiddleware::class]], function (Router $router) {
             //

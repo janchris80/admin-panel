@@ -9,7 +9,7 @@
             </a>
          </li>
          <li class="ms:px-6 px-4">
-            <a href="/" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "servers" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
+            <a href="/" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "server" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
                <svg class="shrink-0 size-6 transition-colors duration-75 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 13h12c1.886 0 2.828 0 3.414.586S22 15.114 22 17s0 2.828-.586 3.414S19.886 21 18 21H6c-1.886 0-2.828 0-3.414-.586S2 18.886 2 17s0-2.828.586-3.414S4.114 13 6 13M6 3h12c1.886 0 2.828 0 3.414.586S22 5.114 22 7s0 2.828-.586 3.414S19.886 11 18 11H6c-1.886 0-2.828 0-3.414-.586S2 8.886 2 7s0-2.828.586-3.414S4.114 3 6 3" opacity="0.5"/><path fill="currentColor" d="M10.25 7a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75m-5 0A.75.75 0 0 1 6 6.25h2a.75.75 0 0 1 0 1.5H6A.75.75 0 0 1 5.25 7m5 10a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75m-5 0a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 0 1.5H6a.75.75 0 0 1-.75-.75"/></svg>
                <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Servers</span>
                <span class="inline-flex items-center justify-center size-5 text-[0.7rem] font-bold rounded-full bg-destructive/90 !text-white">1</span>
@@ -22,7 +22,7 @@
             </a>
          </li>
          <li class="ms:px-6 px-4">
-            <a href="/notification" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "notifications" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
+            <a href="/notification" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "notification" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
                <svg class="shrink-0 size-6 transition-colors duration-75 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M18.75 9v.704c0 .845.24 1.671.692 2.374l1.108 1.723c1.011 1.574.239 3.713-1.52 4.21a25.8 25.8 0 0 1-14.06 0c-1.759-.497-2.531-2.636-1.52-4.21l1.108-1.723a4.4 4.4 0 0 0 .693-2.374V9c0-3.866 3.022-7 6.749-7s6.75 3.134 6.75 7" opacity="0.5"/><path fill="currentColor" d="M7.243 18.545a5.002 5.002 0 0 0 9.513 0c-3.145.59-6.367.59-9.513 0"/></svg>
                <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Notifications</span>
             </a>
@@ -34,7 +34,7 @@
             </a>
          </li>
          <li class="ms:px-6 px-4">
-            <a href="/permission" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "permissions" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
+            <a href="/permission" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "permission" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
                <svg class="shrink-0 size-6 transition-colors duration-75 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><defs><mask id="ipTPermissions0"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"><path stroke-linejoin="round" d="M20 10H6a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h36a2 2 0 0 0 2-2v-2.5"/><path d="M10 23h8m-8 8h24"/><circle cx="34" cy="16" r="6" fill="#555555" stroke-linejoin="round"/><path stroke-linejoin="round" d="M44 28.419C42.047 24.602 38 22 34 22s-5.993 1.133-8.05 3"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#ipTPermissions0)"/></svg>
                <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Permissions</span>
             </a>

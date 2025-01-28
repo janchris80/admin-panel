@@ -1,5 +1,7 @@
 <header class="px-4 sm:ml-64 flex items-center justify-between border-b h-16">
-  <div></div>
+  <div>
+      <a href="/logout" class="btn">Logout</a>
+  </div>
   <div class="flex items-center gap-x-2">
     <label for="project-select" class="text-sm text-muted-foreground">Project:</label>
     <div class="w-full max-w-sm min-w-[200px]">

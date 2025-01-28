@@ -43,4 +43,21 @@ class QueryBuilder
         $stmt = $this->database->query($this->query, $this->bindings);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function orWhere($column, $operator, $value)
+    {
+        // If it's the first condition, we should skip the "AND" and use "WHERE"
+        $this->query .= empty($this->query)
+            ? "SELECT * FROM {$this->table} WHERE {$column} {$operator} ?"
+            : " OR {$column} {$operator} ?";
+        $this->bindings[] = $value;
+        return $this;
+    }
+
+    public function join($table, $first, $operator, $second, $type = 'INNER')
+    {
+        $this->query .= " {$type} JOIN {$table} ON {$first} {$operator} {$second}";
+        return $this;
+    }
+
 }

@@ -7,6 +7,8 @@ use Symfony\Component\VarDumper\VarDumper;
 
 class Helper
 {
+    public static string $defaultHome = '/server';
+
     public static function sanitizeInput($input): string
     {
         return htmlspecialchars(strip_tags(trim($input)));

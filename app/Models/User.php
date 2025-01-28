@@ -10,8 +10,18 @@ class User extends Model
 
     public static function getUserByEmail($email)
     {
-        return User::query()
-            ->where('email', '=', $email)
+        return self::where('email', '=', $email)
             ->first();
+    }
+
+    // Set the remember token for a user
+    public function setRememberToken($userId, $token)
+    {
+        return $this->update($userId, ['remember_token' => $token]);
+    }
+
+    public static function getUserByRememberToken($token)
+    {
+        return self::where('remember_token', '=', $token)->first();
     }
 }

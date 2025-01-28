@@ -2,11 +2,15 @@
 
 namespace App\Controllers;
 
+use App\Helpers\Helper;
 use App\Models\User;
 use Core\Controller;
 use Core\ErrorHandler;
 use Core\Request;
+use Core\Session;
 use Exception;
+
+// Add this for session management
 
 class AuthController extends Controller
 {
@@ -15,16 +19,20 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
-        // Typically you would return a view file like "auth/login"
-        // E.g., if you have a view() helper:
         return $this->view('auth.login');
     }
 
+    /**
+     * Show the registration form (GET /register).
+     */
     public function showRegistrationForm()
     {
         return $this->view('auth.register');
     }
 
+    /**
+     * Register a new user (POST /register).
+     */
     public function register(Request $request)
     {
         try {
@@ -51,18 +59,28 @@ class AuthController extends Controller
             ]);
 
             // Store the user in the session
-            $request->sessionPut('user', $user);
+            Session::set('user', [
+                'id' => $user['id'],
+                'email' => $user['email'],
+                'name' => $user['name'],
+                'role' => $user['role'],
+            ]);
 
-            // Redirect to the homepage
+            // Regenerate session ID after login
+            Session::regenerate();
+
+            // Redirect to the homepage or a protected route
             $this->redirect('/');
         } catch (Exception $e) {
-            // Use ErrorHandler to dynamically format errors
+            // Handle errors
             $errors = ErrorHandler::format($e->getMessage());
-
             return $this->view('auth.register', compact('errors'));
         }
     }
 
+    /**
+     * Login the user (POST /login).
+     */
     public function login(Request $request)
     {
         try {
@@ -81,16 +99,33 @@ class AuthController extends Controller
                 throw new Exception('Invalid credentials.');
             }
 
-            // Store the user in the session
-            unset($user['password']);
-            $request->sessionPut('user', $user);
+            // Store user data in session (excluding the password)
+            Session::set('user', [
+                'id' => $user['id'],
+                'email' => $user['email'],
+                'name' => $user['name'],
+                'role' => $user['role'],
+            ]);
 
-            // Redirect to the dashboard
-            $this->redirect('/dashboard');
+            // Handle "Remember Me" functionality
+            if ($request->has('remember')) {
+                // Generate a unique token for "Remember Me"
+                $rememberToken = bin2hex(random_bytes(64));  // 64 bytes = 128 chars
+                // Store the token in the database (associated with the user)
+                $userModel->setRememberToken($user['id'], $rememberToken);
+
+                // Set the token in a cookie (expires in 30 days)
+                setcookie('remember_token', $rememberToken, time() + 60 * 60 * 24 * 30, '/');
+            }
+
+            // Regenerate session ID after login
+            Session::regenerate();
+
+            // Redirect to the dashboard or default route
+            $this->redirect(Helper::$defaultHome);
         } catch (Exception $e) {
-            // Use ErrorHandler to dynamically format errors
+            // Handle errors
             $errors = ErrorHandler::format($e->getMessage());
-
             return $this->view('auth.login', compact('errors'));
         }
     }
@@ -100,9 +135,41 @@ class AuthController extends Controller
      */
     public function logout()
     {
-        // Destroy the session or remove user info
-        session_destroy();
+        // Destroy user session data
+        Session::forget('user');
 
+        // Optionally, regenerate session ID to destroy old session
+        Session::regenerate();
+
+        // Redirect to the homepage or login page
         $this->redirect('/');
+    }
+
+    public function autoLogin(Request $request)
+    {
+        if (isset($_COOKIE['remember_token'])) {
+            // Get the remember token from the cookie
+            $token = $_COOKIE['remember_token'];
+
+            // Retrieve the user associated with the token from the database
+            $userModel = new User();
+            $user = $userModel->getUserByRememberToken($token);
+
+            if ($user) {
+                // Store user data in session (excluding the password)
+                Session::set('user', [
+                    'id' => $user['id'],
+                    'email' => $user['email'],
+                    'name' => $user['name'],
+                    'role' => $user['role'],
+                ]);
+
+                // Regenerate session ID after auto-login
+                Session::regenerate();
+
+                // Redirect to the dashboard or default route
+                $this->redirect(Helper::$defaultHome);
+            }
+        }
     }
 }

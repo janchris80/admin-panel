@@ -1,17 +1,10 @@
 <?php
 
 require_once '../autoload.php';
+require_once __DIR__ . '/../bootstrap.php'; // Include the bootstrap file to load .env
 
 use Core\Router;
 use Core\ExceptionHandler;
-use Core\Env;
-
-// Load the .env file
-try {
-    Env::load(__DIR__ . '/../.env');
-} catch (Exception $e) {
-    throw new Exception($e->getMessage());
-}
 
 $router = new Router();
 

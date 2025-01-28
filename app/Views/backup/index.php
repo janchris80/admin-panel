@@ -1,6 +1,6 @@
 <?php
-$active = "backups";
-$title = 'Backups | Imagine Web LLC';
+$active = 'backup'; 
+$title = 'Backup | Imagine Web LLC'; 
 ?>
 
-<h1 class="underline text-lg font-bold text-primary">Backups</h1>
+<h1 class='underline text-lg font-bold text-primary'>Backups</h1>
