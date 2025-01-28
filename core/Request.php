@@ -2,6 +2,7 @@
 
 namespace Core;
 
+use App\Helpers\CSRF;
 use App\Models\User;
 use Exception;
 
@@ -171,22 +172,22 @@ class Request
 
     public function sessionGet(string $key, $default = null)
     {
-        return $_SESSION[$key] ?? $default;
+        return Session::get($key, $default);
     }
 
     public function sessionPut(string $key, $value): void
     {
-        $_SESSION[$key] = $value;
+        Session::set($key, $value);
     }
 
     public function sessionHas(string $key): bool
     {
-        return isset($_SESSION[$key]);
+        return Session::has($key);
     }
 
     public function sessionForget(string $key): void
     {
-        unset($_SESSION[$key]);
+        Session::forget($key);
     }
 
     public function user(): ?User
@@ -346,6 +347,25 @@ class Request
 
         if (!empty($errors)) {
             throw new Exception(json_encode($errors, JSON_THROW_ON_ERROR));
+        }
+    }
+
+    // Validate CSRF token automatically for POST requests
+    public static function validateCsrf(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $csrfToken = $_POST['_csrf_token'] ?? null;
+
+            // If CSRF token is invalid, throw a CSRFException
+            if (!CSRF::validateCsrfToken($csrfToken)) {
+                // Log the CSRF error
+                $e = new Exception('CSRF token validation failed.');
+                $handler = new ExceptionHandler();
+                $handler->logError($e);  // Log the error (you could log it to a specific file for CSRF issues)
+
+                // Show a user-friendly message (this will be caught by the global exception handler)
+                throw new CSRFException('CSRF token validation failed. Please refresh the page and try again.');
+            }
         }
     }
 }

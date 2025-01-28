@@ -15,9 +15,9 @@ class Controller
     public function view(string $view, array $data = [], string $layout = 'layouts/base'): string
     {
         // Retrieve and clear flash message
-        $flashMessage = $_SESSION['flash_message'] ?? null;
-        if (isset($_SESSION['flash_message'])) {
-            unset($_SESSION['flash_message']);
+        $flashMessage = Session::get('flash_message');
+        if (Session::has('flash_message')) {
+            Session::forget('flash_message');
         }
 
         // Pass flash message to the view
@@ -56,7 +56,7 @@ class Controller
     {
         // Set flash message if provided
         if ($message) {
-            $_SESSION['flash_message'] = $message;
+            Session::set('flash_message', $message);
         }
 
         // Convert relative URLs to absolute URLs

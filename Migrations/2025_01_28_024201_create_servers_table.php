@@ -13,11 +13,11 @@ class CreateServersTable
             CREATE TABLE servers (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 name VARCHAR(255) NOT NULL,
-                url VARCHAR(255) NOT NULL,
-                ip VARCHAR(255) NOT NULL,
-                status VARCHAR(255) NULL,
-                is_sync TINYINT(1) NOT NULL DEFAULT 0,
-                is_enabled TINYINT(1) NOT NULL DEFAULT 0,
+                host VARCHAR(255) NOT NULL,  -- IP or hostname of the server
+                username VARCHAR(255) NOT NULL,
+                password TEXT,               -- Optional, used for password-based authentication
+                private_key TEXT,            -- Optional, for private key-based authentication
+                port INT DEFAULT 22,         -- SSH port (default is 22)
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                 deleted_at TIMESTAMP NULL

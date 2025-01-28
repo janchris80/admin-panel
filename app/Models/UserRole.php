@@ -6,5 +6,5 @@ use Core\Model;
 
 class UserRole extends Model
 {
-    protected static $table = 'user_roles';
+    protected static $table = 'user_role';
 }

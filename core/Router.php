@@ -95,14 +95,28 @@ class Router
         $method = $_SERVER['REQUEST_METHOD'];
 
         foreach ($this->routes[$method] as $routePattern => $routeInfo) {
-            if (preg_match("#^$routePattern$#", $url, $matches)) {
-                array_shift($matches);
+            // Replace {id} with a regex that matches one or more digits
+            $routePattern = preg_replace('/{(\w+)}/', '(?P<$1>[a-zA-Z0-9-_]+)', $routePattern);
 
+            // Match the route pattern and extract dynamic parameters
+            if (preg_match("#^$routePattern$#", $url, $matches)) {
+                array_shift($matches); // Remove the full URL match
+
+                // Create a new Request object
                 $request = new Request($_POST);
 
-                // Define $next closure to call the controller
-                $next = function ($request) use ($routeInfo, $matches) {
-                    return $this->callController($routeInfo['controller'], $routeInfo['action'], $matches, $request);
+                // Extract dynamic parameters from the URL (e.g., {id})
+                $params = [];
+                foreach ($matches as $key => $value) {
+                    // Only include named parameters (ignore numeric keys)
+                    if (is_string($key)) {
+                        $params[$key] = $value;
+                    }
+                }
+
+                // Define the $next closure to call the controller
+                $next = function ($request) use ($routeInfo, $params) {
+                    return $this->callController($routeInfo['controller'], $routeInfo['action'], $params, $request);
                 };
 
                 // Apply middleware in the order they were defined
@@ -133,11 +147,16 @@ class Router
             $controllerInstance = new $controller();
 
             if (method_exists($controllerInstance, $action)) {
-                return call_user_func_array([$controllerInstance, $action], array_merge($params, [$request]));
+                // Merge $params and $request into a single array in the correct order
+                $args = array_values($params); // Ensure $params are passed as positional arguments
+                $args[] = $request; // Append the $request object as the last argument
+
+                return call_user_func_array([$controllerInstance, $action], $args);
             } else {
                 return "Method $action not found in controller $controller.";
             }
         }
         return "Controller $controller not found.";
     }
+
 }

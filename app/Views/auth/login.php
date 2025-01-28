@@ -38,10 +38,5 @@ $title = 'Login | Imagine Web LLC';
         <div class="text-center">
             <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500">Forgot your password?</a>
         </div>
-
-        <!-- Sign Up Link -->
-<!--        <div class="mt-4 text-center">-->
-<!--            <p class="text-sm text-gray-600">Don't have an account? <a href="#" class="text-indigo-600 hover:text-indigo-500">Sign up</a></p>-->
-<!--        </div>-->
     </form>
 </div>

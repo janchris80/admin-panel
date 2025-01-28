@@ -6,18 +6,14 @@ require_once __DIR__ . '/../bootstrap.php'; // Include the bootstrap file to loa
 use Core\Router;
 use Core\ExceptionHandler;
 
-$router = new Router();
-
-// Start session globally
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-
-// Register the global exception handler
+// Register the global exception handler early
 set_exception_handler(function ($e) {
     $handler = new ExceptionHandler();
     $handler->handle($e);
 });
+
+// Continue with normal routing logic (this will not execute because of the exception above)
+$router = new Router();
 
 // Load web routes safely
 $webRoutes = require_once '../routes/web.php';

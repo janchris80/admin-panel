@@ -3,8 +3,11 @@
 namespace App\Controllers;
 
 use App\Helpers\Helper;
+use App\Models\Role;
 use App\Models\User;
+use App\Models\UserRole;
 use Core\Controller;
+use Core\CSRFException;
 use Core\ErrorHandler;
 use Core\Request;
 use Core\Session;
@@ -38,10 +41,13 @@ class AuthController extends Controller
         try {
             // Validate form inputs
             $request->validate([
-                'name' => 'required|min:3|max:50',
+                'first_name' => 'required|min:3|max:50',
+                'middle_name' => 'nullable|max:50',
+                'last_name' => 'required|min:3|max:50',
                 'email' => 'required|email',
                 'password' => 'required|min:6',
-                'role' => 'required'
+                'confirm_password' => 'required|same:password', // Confirm password must match password
+                'role' => 'required|in:admin,user', // Ensure role is valid
             ]);
 
             // Check if the email is already registered
@@ -51,19 +57,39 @@ class AuthController extends Controller
             }
 
             // Create the user
-            $user = $userModel->create([
-                'name' => $request->input('name'),
+            $userId = $userModel->create([
+                'first_name' => $request->input('first_name'),
+                'middle_name' => $request->input('middle_name'),
+                'last_name' => $request->input('last_name'),
                 'email' => $request->input('email'),
                 'password' => password_hash($request->input('password'), PASSWORD_DEFAULT),
-                'role' => $request->input('role'),
             ]);
+
+            $user = $userModel->find($userId);
+
+            // Get the role
+            $role = $request->input('role');
+
+            // Assign the role to the user (insert into user_roles)
+            $roleModel = new Role();
+            $roleData = $roleModel->getRoleByName($role); // Fetch role by name
+            if ($roleData) {
+                // Insert into user_roles table
+                $userRoleModel = new UserRole();
+                $userRoleModel->create([
+                    'user_id' => $user['id'],
+                    'role_id' => $roleData['id']
+                ]);
+            } else {
+                throw new Exception('Invalid role selected.');
+            }
 
             // Store the user in the session
             Session::set('user', [
                 'id' => $user['id'],
                 'email' => $user['email'],
-                'name' => $user['name'],
-                'role' => $user['role'],
+                'name' => $user['first_name'] . ' ' . $user['last_name'],
+                'role' => $role,
             ]);
 
             // Regenerate session ID after login
@@ -71,8 +97,12 @@ class AuthController extends Controller
 
             // Redirect to the homepage or a protected route
             $this->redirect('/');
+        } catch (CSRFException $e) {
+            // Handle CSRF error and show a message
+            $errors = ErrorHandler::format($e->getMessage());
+            return $this->view('auth.register', compact('errors'));
         } catch (Exception $e) {
-            // Handle errors
+            // Handle other errors (e.g., validation, database errors, etc.)
             $errors = ErrorHandler::format($e->getMessage());
             return $this->view('auth.register', compact('errors'));
         }

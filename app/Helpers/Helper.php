@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use Core\Controller;
+use Core\Session;
 use Symfony\Component\VarDumper\VarDumper;
 
 class Helper
@@ -12,22 +13,6 @@ class Helper
     public static function sanitizeInput($input): string
     {
         return htmlspecialchars(strip_tags(trim($input)));
-    }
-
-    public static function generateCsrfToken()
-    {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-        if (empty($_SESSION['csrf_token'])) {
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-        }
-        return $_SESSION['csrf_token'];
-    }
-
-    public static function validateCsrfToken($token): bool
-    {
-        return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
     }
 
     public static function logAction($userId, $action): void

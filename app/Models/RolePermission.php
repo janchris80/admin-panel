@@ -6,5 +6,5 @@ use Core\Model;
 
 class RolePermission extends Model
 {
-    protected static $table = 'role_permissions';
+    protected static $table = 'role_permission';
 }

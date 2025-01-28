@@ -39,6 +39,8 @@ return function (Router $router) {
         $router->get('/backup', BackupsController::class, 'index');
         $router->get('/logout', AuthController::class, 'logout');
 
+        $router->get('/server/{id}/stats', ServerController::class, 'showStats');
+
         $router->group(['middleware' => [AdminMiddleware::class]], function (Router $router) {
             //
         });
