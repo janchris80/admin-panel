@@ -1,8 +1,15 @@
 <?php
 
 use App\Controllers\AuthController;
+use App\Controllers\BackupsController;
 use App\Controllers\DashboardController;
 use App\Controllers\DefaultController;
+use App\Controllers\FileComparisonController;
+use App\Controllers\MigrationPanelController;
+use App\Controllers\NotificationController;
+use App\Controllers\PermissionController;
+use App\Controllers\ServerController;
+use App\Controllers\SystemSearchController;
 use App\Middleware\AdminMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\DevMiddleware;
@@ -23,7 +30,13 @@ return function (Router $router) {
 
     $router->group(['middleware' => [AuthMiddleware::class]], function (Router $router) {
         $router->get('/dashboard', DashboardController::class, 'index');
-        $router->get('/logout', AuthController::class, 'logout');
+        $router->get('/server', ServerController::class, 'index');
+        $router->get('/file-comparison', FileComparisonController::class, 'index');
+        $router->get('/notification', NotificationController::class, 'index');
+        $router->get('/system-search', SystemSearchController::class, 'index');
+        $router->get('/permission', PermissionController::class, 'index');
+        $router->get('/migration-panel', MigrationPanelController::class, 'index');
+        $router->get('/backup', BackupsController::class, 'index');
 
         $router->group(['middleware' => [AdminMiddleware::class]], function (Router $router) {
             //

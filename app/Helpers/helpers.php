@@ -24,7 +24,7 @@ function request(): Request
     return $request;
 }
 
-function view(string $path, array $data = [], $layout = 'layouts/main'): string
+function view(string $path, array $data = [], $layout = 'layouts/base'): string
 {
     return Helper::view($path, $data, $layout);
 }

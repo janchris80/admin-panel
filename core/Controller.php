@@ -12,7 +12,7 @@ class Controller
      * @param string|null $layout The layout file to wrap the view in
      * @return string
      */
-    public function view(string $view, array $data = [], string $layout = 'layouts/main'): string
+    public function view(string $view, array $data = [], string $layout = 'layouts/base'): string
     {
         // Retrieve and clear flash message
         $flashMessage = $_SESSION['flash_message'] ?? null;

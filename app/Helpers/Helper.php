@@ -73,7 +73,7 @@ class Helper
         $controller->redirect($url, $statusCode, $message);
     }
 
-    public static function view(string $view, array $data = [], string $layout = 'layouts/main'): string
+    public static function view(string $view, array $data = [], string $layout = 'layouts/base'): string
     {
         $controller = new Controller();
         return $controller->view($view, $data, $layout);

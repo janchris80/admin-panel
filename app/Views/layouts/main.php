@@ -1,52 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'Admin Dashboard'; ?></title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title><?php echo $title ?? 'Imagine Web LLC'; ?></title>
+    <!-- tailwind min -->
+    <link rel="stylesheet" href="assets/css/tw.min.css">
+    <!-- fontawesome solid -->
+    <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css">
+    <!-- <link rel="stylesheet" href="assets/fontawesome/css/brand.min.css"> -->
+    <!-- <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"> -->
+    <!-- <link rel="stylesheet" href="assets/fontawesome/css/regular.min.css"> -->
+    <!-- custom css -->
+    <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="/">Admin Panel</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/">Home</a>
-                </li>
-                <?php
-                if (!request()->isAuthenticated()) {
-                    echo '<li class="nav-item"><a class="nav-link" href="/login">Login</a></li>';
-                    echo '<li class="nav-item"><a class="nav-link" href="/register">Register</a></li>';
-                } else {
-                    echo '<li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>';
-                }
-                ?>
-            </ul>
-        </div>
-    </div>
-</nav>
+<body class="bg-background text-foregorund font-sans antialiased">
+<?php include_once __DIR__ . '/sidebar.layout.php' ?>
+<?php include_once __DIR__ . '/header.layout.php'; ?>
 
-<!-- Main Content -->
-<div class="container mt-4">
-    <?= $content ?? '' ?>
+<div class="flex h-full">
+    <div class="h-full w-64 min-w-64"></div>
+
+    <main class="sm:px-6 px-4 py-4 my-4 mx-auto container md:max-w-[1648px]">
+        <?php echo $content; ?>
+    </main>
 </div>
 
-<!-- Footer -->
-<!--<footer class="bg-light text-center py-3 mt-4">-->
-<!--    <p>&copy; 2023 My Website. All rights reserved.</p>-->
-<!--</footer>-->
-
-<!-- Bootstrap 5 JS and dependencies -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+<!-- <?php include_once __DIR__ . '/footer.layout.php'; ?> -->
 </body>
+
 </html>
