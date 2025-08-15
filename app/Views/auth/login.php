@@ -1,42 +1,44 @@
-<?php
-$active = 'login';
-$title = 'Login | Imagine Web LLC';
-?>
-
-<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg">
-    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Login</h2>
-    <form class="space-y-6" action="/login" method="POST">
-        <?php if (!empty($errors)): ?>
-            <ul style="color: red;">
-                <?php foreach ($errors as $messages): ?>
-                    <?php foreach ($messages as $message): ?>
-                        <li><?= htmlspecialchars($message) ?></li>
-                    <?php endforeach; ?>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
-        <!-- Email Field -->
-        <div class="mb-4">
-            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-            <input type="email" id="email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Enter your email" required>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $title ?? 'Login' ?></title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+        .login-container { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="email"], input[type="password"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        .welcome { text-align: center; margin-bottom: 30px; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="welcome">
+            <h1>Admin Panel</h1>
+            <p>Please sign in to continue</p>
         </div>
-
-        <!-- Password Field -->
-        <div class="mb-6">
-            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-            <input type="password" id="password" name="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Enter your password" required>
+        
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit">Sign In</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" style="color: #007bff; text-decoration: none;">← Back to Home</a>
         </div>
-
-        <!-- Submit Button -->
-        <div class="mb-4">
-            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                Login
-            </button>
-        </div>
-
-        <!-- Forgot Password Link -->
-        <div class="text-center">
-            <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500">Forgot your password?</a>
-        </div>
-    </form>
-</div>
+    </div>
+</body>
+</html>

@@ -1,18 +1,16 @@
 <?php
 
+// Load Composer autoloader
 require_once __DIR__ . '/vendor/autoload.php';
 
-
-// Load helper functions globally
-require_once __DIR__ . '/app/Helpers/helpers.php';
-
+// Simple autoloader for our core classes
 spl_autoload_register(function ($class) {
-    $class = str_replace('\\', DIRECTORY_SEPARATOR, $class);  // Convert namespace to directory separator
+    // Convert namespace to file path
+    $class = str_replace('\\', DIRECTORY_SEPARATOR, $class);
     $file = __DIR__ . DIRECTORY_SEPARATOR . $class . '.php';
-
+    
     if (file_exists($file)) {
         require_once $file;
-    } else {
-        die("The class {$class} could not be loaded from {$file}");
     }
+    // Don't die on missing classes - let it fail gracefully
 });

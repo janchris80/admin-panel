@@ -18,23 +18,25 @@ class Env
             }
 
             // Parse key=value pairs
-            [$key, $value] = explode('=', $line, 2);
+            if (strpos($line, '=') !== false) {
+                [$key, $value] = explode('=', $line, 2);
 
-            $key = trim($key);
-            $value = trim($value);
+                $key = trim($key);
+                $value = trim($value);
 
-            // Remove quotes if present
-            $value = trim($value, '"\'');
+                // Remove quotes if present
+                $value = trim($value, '"\'');
 
-            // Set environment variable
-            putenv("{$key}={$value}");
-            $_ENV[$key] = $value;
-            $_SERVER[$key] = $value;
+                // Set environment variable
+                putenv("{$key}={$value}");
+                $_ENV[$key] = $value;
+                $_SERVER[$key] = $value;
+            }
         }
     }
 
     public static function get(string $key, $default = null)
     {
-        return getenv($key) ?: $default;
+        return $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key) ?: $default;
     }
 }

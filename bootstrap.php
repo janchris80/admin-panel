@@ -1,38 +1,26 @@
 <?php
 
-// /bootstrap.php
-
-use App\Helpers\CSRF;
+// Simple bootstrap - just load environment and start session
 use Core\Env;
-use Core\Request;
 use Core\Session;
 
-// Load the .env file
+// Load environment variables
 try {
     Env::load(__DIR__ . '/.env');
 } catch (Exception $e) {
-    die("Error loading .env: " . $e->getMessage());
+    // Don't die, just log the error
+    error_log("Warning: Could not load .env file: " . $e->getMessage());
 }
 
-// Optionally, you can test if the env is loaded correctly
-//echo "Env loaded successfully\n";
-
-// Start session if not started
+// Start session
 Session::start();
 
-// Generate CSRF token for the session (Middleware-like behavior)
-CSRF::generateCsrfToken();
-
-// Automatically append CSRF token to forms using output buffering
-ob_start(function ($output) {
-    // Inject CSRF token into all forms
-    return preg_replace_callback('/<form(.*?)>/i', function ($matches) {
-        // Add CSRF token to the form as hidden field
-        $csrfTokenField = CSRF::csrfField();
-        return '<form' . $matches[1] . '>' . $csrfTokenField;
-    }, $output);
-});
-
-
-// Validate CSRF token for every POST request
-Request::validateCsrf();
+// Set error reporting based on environment
+if (Env::get('APP_DEBUG', 'false') === 'true') {
+    error_reporting(E_ALL);
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+} else {
+    error_reporting(0);
+    ini_set('display_errors', 0);
+}
