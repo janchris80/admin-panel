@@ -61,6 +61,75 @@ class User extends Model
         return $query->first() !== null;
     }
 
+    // RBAC Methods
+    public function hasRole(string $roleSlug): bool
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT COUNT(*) as count 
+            FROM user_roles ur 
+            JOIN roles r ON ur.role_id = r.id 
+            WHERE ur.user_id = ? AND r.slug = ?
+        ");
+        $stmt->execute([$this->id, $roleSlug]);
+        $result = $stmt->fetch();
+        return $result['count'] > 0;
+    }
+
+    public function hasPermission(string $permissionSlug): bool
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT COUNT(*) as count 
+            FROM user_roles ur 
+            JOIN role_permissions rp ON ur.role_id = rp.role_id 
+            JOIN permissions p ON rp.permission_id = p.id 
+            WHERE ur.user_id = ? AND p.slug = ?
+        ");
+        $stmt->execute([$this->id, $permissionSlug]);
+        $result = $stmt->fetch();
+        return $result['count'] > 0;
+    }
+
+    public function getRoles(): array
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT r.* 
+            FROM roles r 
+            JOIN user_roles ur ON r.id = ur.role_id 
+            WHERE ur.user_id = ?
+        ");
+        $stmt->execute([$this->id]);
+        $results = $stmt->fetchAll();
+        
+        $roles = [];
+        foreach ($results as $result) {
+            $roles[] = new Role($result);
+        }
+        return $roles;
+    }
+
+    public function getPermissions(): array
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT DISTINCT p.* 
+            FROM permissions p 
+            JOIN role_permissions rp ON p.id = rp.permission_id 
+            JOIN user_roles ur ON rp.role_id = ur.role_id 
+            WHERE ur.user_id = ?
+        ");
+        $stmt->execute([$this->id]);
+        $results = $stmt->fetchAll();
+        
+        $permissions = [];
+        foreach ($results as $result) {
+            $permissions[] = new Permission($result);
+        }
+        return $permissions;
+    }
+
     // Magic method to access properties
     public function __get(string $name)
     {

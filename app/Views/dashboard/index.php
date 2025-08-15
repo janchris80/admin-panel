@@ -7,7 +7,7 @@ $active = 'dashboard';
     <div class="bg-white rounded-lg shadow-sm p-6">
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-bold text-gray-900">Welcome back, <?= htmlspecialchars($user['name']) ?>!</h1>
+                <h1 class="text-2xl font-bold text-gray-900">Welcome back, <?= ($user['name']) ?>!</h1>
                 <p class="text-gray-600 mt-1">Here's what's happening with your admin panel today.</p>
             </div>
             <div class="flex items-center space-x-2">

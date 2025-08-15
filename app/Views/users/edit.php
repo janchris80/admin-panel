@@ -27,7 +27,7 @@ $active = 'users';
                 <div>
                     <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
                     <input type="text" id="first_name" name="first_name" required
-                           value="<?= htmlspecialchars($_POST['first_name'] ?? $user->first_name) ?>"
+                           value="<?= ($_POST['first_name'] ?? $user->first_name) ?>"
                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                            placeholder="Enter first name">
                 </div>
@@ -36,7 +36,7 @@ $active = 'users';
                 <div>
                     <label for="middle_name" class="block text-sm font-medium text-gray-700 mb-2">Middle Name</label>
                     <input type="text" id="middle_name" name="middle_name"
-                           value="<?= htmlspecialchars($_POST['middle_name'] ?? $user->middle_name) ?>"
+                           value="<?= ($_POST['middle_name'] ?? $user->middle_name) ?>"
                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                            placeholder="Enter middle name (optional)">
                 </div>
@@ -45,7 +45,7 @@ $active = 'users';
                 <div>
                     <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
                     <input type="text" id="last_name" name="last_name" required
-                           value="<?= htmlspecialchars($_POST['last_name'] ?? $user->last_name) ?>"
+                           value="<?= ($_POST['last_name'] ?? $user->last_name) ?>"
                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                            placeholder="Enter last name">
                 </div>
@@ -56,7 +56,7 @@ $active = 'users';
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
                     <input type="email" id="email" name="email" required
-                           value="<?= htmlspecialchars($_POST['email'] ?? $user->email) ?>"
+                           value="<?= ($_POST['email'] ?? $user->email) ?>"
                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                            placeholder="Enter email address">
                 </div>

@@ -19,7 +19,7 @@ $active = 'login';
                 <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md">
                     <div class="flex">
                         <i class="fas fa-exclamation-circle mr-2"></i>
-                        <span class="text-sm"><?= htmlspecialchars($error) ?></span>
+                        <span class="text-sm"><?= ($error) ?></span>
                     </div>
                 </div>
             <?php endif; ?>
@@ -38,7 +38,7 @@ $active = 'login';
                     <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
                     <div class="mt-1">
                         <input id="email" name="email" type="email" required 
-                               value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                               value="<?= ($_POST['email'] ?? '') ?>"
                                class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
                                placeholder="Enter your email">
                     </div>
