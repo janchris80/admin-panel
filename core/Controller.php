@@ -4,7 +4,7 @@ namespace Core;
 
 class Controller
 {
-    public function view(string $view, array $data = []): string
+    public function view(string $view, array $data = [], string $layout = 'layouts/base'): string
     {
         $viewPath = "../app/Views/" . str_replace('.', '/', $view) . ".php";
         
@@ -15,10 +15,23 @@ class Controller
         // Extract data to make variables available in view
         extract($data);
         
-        // Start output buffering
+        // Start output buffering for view content
         ob_start();
         require_once $viewPath;
-        return ob_get_clean();
+        $content = ob_get_clean();
+
+        // If layout is specified, wrap content in layout
+        if ($layout) {
+            $layoutPath = "../app/Views/" . str_replace('.', '/', $layout) . ".php";
+            
+            if (file_exists($layoutPath)) {
+                ob_start();
+                require_once $layoutPath;
+                return ob_get_clean();
+            }
+        }
+        
+        return $content;
     }
 
     public function redirect(string $url, int $statusCode = 302): void
@@ -28,6 +41,14 @@ class Controller
         } else {
             echo "<script>window.location.href='$url';</script>";
         }
+        exit;
+    }
+
+    protected function json($data, int $statusCode = 200): void
+    {
+        http_response_code($statusCode);
+        header('Content-Type: application/json');
+        echo json_encode($data);
         exit;
     }
 }
