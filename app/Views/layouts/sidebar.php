@@ -67,6 +67,13 @@
          </li>
          
          <li class="px-4">
+            <a href="/user-role" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "user_role" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-users-cog w-5 h-5 mr-3 <?= $active === "user_role" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">User-Role Management</span>
+            </a>
+         </li>
+         
+         <li class="px-4">
             <a href="/migration-panel" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "migration_panel" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
                <i class="fas fa-database w-5 h-5 mr-3 <?= $active === "migration_panel" ? "text-blue-600" : "text-gray-500" ?>"></i>
                <span class="font-medium">Migration Panel</span>

@@ -14,7 +14,7 @@ class CreateRolePermissionsTable extends Migration
             $table->timestamp('updated_at');
             
             // Add unique constraint to prevent duplicate assignments
-            //$table->unique(['role_id', 'permission_id']);
+            $table->unique(['role_id', 'permission_id']);
         });
     }
 

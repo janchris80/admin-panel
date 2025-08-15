@@ -125,4 +125,23 @@ $active = 'dashboard';
             </a>
         </div>
     </div>
+
+    <!-- RBAC Management -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Role-Based Access Control</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="/user-role" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fas fa-users-cog text-indigo-500 mr-3"></i>
+                <span class="text-sm font-medium text-gray-700">User-Role Management</span>
+            </a>
+            <a href="/permissions" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fas fa-shield-alt text-green-500 mr-3"></i>
+                <span class="text-sm font-medium text-gray-700">Manage Permissions</span>
+            </a>
+            <a href="/roles" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fas fa-user-tag text-purple-500 mr-3"></i>
+                <span class="text-sm font-medium text-gray-700">Manage Roles</span>
+            </a>
+        </div>
+    </div>
 </div>

@@ -55,10 +55,19 @@ $active = 'users';
                             <div class="text-sm text-gray-900"><?= ($user->email) ?></div>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                                <?= $user->role === 'admin' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800' ?>">
-                                <?= ucfirst(($user->role)) ?>
-                            </span>
+                            <?php 
+                            $userRoles = $user->getRoles();
+                            if (empty($userRoles)): ?>
+                                <span class="text-sm text-gray-500">No roles</span>
+                            <?php else: ?>
+                                <div class="flex flex-wrap gap-1">
+                                    <?php foreach ($userRoles as $role): ?>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            <?= $role->name ?>
+                                        </span>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -71,11 +80,14 @@ $active = 'users';
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                             <div class="flex space-x-2">
-                                <a href="/users/<?= $user->id ?>/edit" class="text-blue-600 hover:text-blue-900 transition-colors">
+                                <a href="/users/<?= $user->id ?>/edit" class="text-blue-600 hover:text-blue-900 transition-colors" title="Edit User">
                                     <i class="fas fa-edit"></i>
                                 </a>
+                                <a href="/user-role/<?= $user->id ?>" class="text-purple-600 hover:text-purple-900 transition-colors" title="Manage Roles">
+                                    <i class="fas fa-users-cog"></i>
+                                </a>
                                 <?php if ($user->id != \Core\Session::get('user')['id']): ?>
-                                <button onclick="deleteUser(<?= $user->id ?>)" class="text-red-600 hover:text-red-900 transition-colors">
+                                <button onclick="deleteUser(<?= $user->id ?>)" class="text-red-600 hover:text-red-900 transition-colors" title="Delete User">
                                     <i class="fas fa-trash"></i>
                                 </button>
                                 <?php endif; ?>

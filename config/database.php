@@ -13,7 +13,7 @@ return [
     | is specified.
     |
     */
-    'default' => Env::get('DB_CONNECTION', 'mysql'),
+    'default' => 'mysql',
 
     /*
     |--------------------------------------------------------------------------
@@ -40,12 +40,7 @@ return [
             'engine' => null,
         ],
 
-        'sqlite' => [
-            'driver' => 'sqlite',
-            'database' => Env::get('DB_PATH', __DIR__ . '/../database/app.sqlite'),
-            'prefix' => '',
-            'foreign_key_constraints' => true,
-        ],
+
 
         'pgsql' => [
             'driver' => 'pgsql',

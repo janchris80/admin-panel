@@ -9,6 +9,7 @@ abstract class Migration
     public function __construct()
     {
         $this->database = new Database();
+        $this->database->connect(); // Ensure connection is established
     }
 
     abstract public function up(): void;
@@ -16,25 +17,25 @@ abstract class Migration
 
     protected function createTable(string $tableName, callable $callback): void
     {
-        $connection = Database::getConnection();
-        
+        $connection = $this->database->getConnection(); // Use instance method
+
         // Start building the CREATE TABLE statement
         $columns = [];
         $callback(new TableBuilder($columns));
-        
+
         $sql = "CREATE TABLE IF NOT EXISTS $tableName (" . implode(', ', $columns) . ")";
         $connection->exec($sql);
     }
 
     protected function dropTable(string $tableName): void
     {
-        $connection = Database::getConnection();
+        $connection = $this->database->getConnection(); // Use instance method
         $connection->exec("DROP TABLE IF EXISTS $tableName");
     }
 
     protected function tableExists(string $tableName): bool
     {
-        return Database::tableExists($tableName);
+        return $this->database->tableExists($tableName); // Use instance method
     }
 }
 
@@ -50,45 +51,35 @@ class TableBuilder
 
     public function id(string $name = 'id'): self
     {
-        $connection = Database::getConnectionType();
-        if ($connection === 'sqlite') {
-            $this->columns[] = "$name INTEGER PRIMARY KEY AUTOINCREMENT";
-        } else {
-            $this->columns[] = "$name INT AUTO_INCREMENT PRIMARY KEY";
-        }
+        $this->columns[] = "$name INT AUTO_INCREMENT PRIMARY KEY";
         $this->lastColumn = $name;
         return $this;
     }
 
     public function string(string $name, int $length = 255): self
     {
-        $this->columns[] = "$name VARCHAR($length)";
+        $this->columns[] = "$name VARCHAR($length) NOT NULL";
         $this->lastColumn = $name;
         return $this;
     }
 
     public function text(string $name): self
     {
-        $this->columns[] = "$name TEXT";
+        $this->columns[] = "$name TEXT NOT NULL";
         $this->lastColumn = $name;
         return $this;
     }
 
     public function integer(string $name): self
     {
-        $this->columns[] = "$name INTEGER";
+        $this->columns[] = "$name INT NOT NULL";
         $this->lastColumn = $name;
         return $this;
     }
 
     public function boolean(string $name): self
     {
-        $connection = Database::getConnectionType();
-        if ($connection === 'sqlite') {
-            $this->columns[] = "$name BOOLEAN";
-        } else {
-            $this->columns[] = "$name TINYINT(1)";
-        }
+        $this->columns[] = "$name TINYINT(1) NOT NULL DEFAULT 0";
         $this->lastColumn = $name;
         return $this;
     }
@@ -112,13 +103,25 @@ class TableBuilder
         return $this;
     }
 
-    public function unique(): self
+    public function unique($columns = null): self
     {
-        if ($this->lastColumn !== null) {
-            // Find the last column and add unique constraint
-            $lastIndex = count($this->columns) - 1;
-            if ($lastIndex >= 0) {
-                $this->columns[$lastIndex] .= " UNIQUE";
+        if ($columns === null) {
+            // Single column unique constraint on last column
+            if ($this->lastColumn !== null) {
+                $lastIndex = count($this->columns) - 1;
+                if ($lastIndex >= 0) {
+                    $this->columns[$lastIndex] .= " UNIQUE";
+                }
+            }
+        } else {
+            // Composite unique constraint
+            if (is_array($columns)) {
+                $columnList = implode(', ', $columns);
+                $constraintName = 'unique_' . implode('_', $columns);
+                $this->columns[] = "UNIQUE KEY $constraintName ($columnList)";
+            } else {
+                // Single column unique constraint by name
+                $this->columns[] = "UNIQUE KEY unique_$columns ($columns)";
             }
         }
         return $this;
@@ -130,8 +133,42 @@ class TableBuilder
             // Find the last column and add default value
             $lastIndex = count($this->columns) - 1;
             if ($lastIndex >= 0) {
-                $defaultValue = is_string($value) ? "'$value'" : $value;
+                // Handle different value types properly
+                if ($value === null) {
+                    $defaultValue = "NULL";
+                } elseif (is_string($value)) {
+                    $defaultValue = "'" . addslashes($value) . "'";
+                } elseif (is_bool($value)) {
+                    $defaultValue = $value ? '1' : '0';
+                } else {
+                    $defaultValue = $value;
+                }
+
+                // Remove existing default if present, then add new one
+                $this->columns[$lastIndex] = preg_replace('/\s+DEFAULT\s+[^,\s]+/', '', $this->columns[$lastIndex]);
                 $this->columns[$lastIndex] .= " DEFAULT $defaultValue";
+            }
+        }
+        return $this;
+    }
+
+    public function foreignKey(string $referencedTable, string $referencedColumn = 'id'): self
+    {
+        if ($this->lastColumn !== null) {
+            $lastIndex = count($this->columns) - 1;
+            if ($lastIndex >= 0) {
+                $this->columns[$lastIndex] .= ", FOREIGN KEY ({$this->lastColumn}) REFERENCES {$referencedTable}({$referencedColumn}) ON DELETE CASCADE";
+            }
+        }
+        return $this;
+    }
+
+    public function index(): self
+    {
+        if ($this->lastColumn !== null) {
+            $lastIndex = count($this->columns) - 1;
+            if ($lastIndex >= 0) {
+                $this->columns[] = "INDEX idx_{$this->lastColumn} ({$this->lastColumn})";
             }
         }
         return $this;

@@ -61,15 +61,29 @@ $active = 'users';
                            placeholder="Enter email address">
                 </div>
 
-                <!-- Role Field -->
+                <!-- Roles Field -->
                 <div>
-                    <label for="role" class="block text-sm font-medium text-gray-700 mb-2">User Role *</label>
-                    <select id="role" name="role" required
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
-                        <option value="user" <?= ($_POST['role'] ?? '') === 'user' ? 'selected' : '' ?>>User</option>
-                        <option value="admin" <?= ($_POST['role'] ?? '') === 'admin' ? 'selected' : '' ?>>Administrator</option>
-                        <option value="moderator" <?= ($_POST['role'] ?? '') === 'moderator' ? 'selected' : '' ?>>Moderator</option>
-                    </select>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">User Roles</label>
+                    <div class="space-y-2 max-h-32 overflow-y-auto border border-gray-300 rounded-md p-3">
+                        <?php if (empty($roles)): ?>
+                            <p class="text-sm text-gray-500">No roles available</p>
+                        <?php else: ?>
+                            <?php foreach ($roles as $role): ?>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="roles[]" value="<?= $role->id ?>" 
+                                           <?= in_array($role->id, ($_POST['roles'] ?? [])) ? 'checked' : '' ?>
+                                           class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700"><?= $role->name ?></span>
+                                    <?php if ($role->is_system): ?>
+                                        <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            <i class="fas fa-shield-alt mr-1"></i>System
+                                        </span>
+                                    <?php endif; ?>
+                                </label>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Select one or more roles for this user</p>
                 </div>
             </div>
 
@@ -119,7 +133,7 @@ $active = 'users';
                 <a href="/users" class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                     Cancel
                 </a>
-                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                <button type="submit" onclick="return validateForm()" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                     <i class="fas fa-save mr-2"></i>
                     Create User
                 </button>
@@ -142,6 +156,15 @@ function togglePassword(fieldId) {
         toggle.classList.remove('fa-eye-slash');
         toggle.classList.add('fa-eye');
     }
+}
+
+function validateForm() {
+    const roleCheckboxes = document.querySelectorAll('input[name="roles[]"]:checked');
+    if (roleCheckboxes.length === 0) {
+        alert('Please select at least one role for the user.');
+        return false;
+    }
+    return true;
 }
 
 // Form validation

@@ -5,6 +5,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\UserController;
 use App\Controllers\PermissionController;
 use App\Controllers\RoleController;
+use App\Controllers\UserRoleController;
 
 return function (Core\Router $router) {
     // Debug logging to local file
@@ -44,14 +45,22 @@ return function (Core\Router $router) {
     $router->post('/permissions/{id}', PermissionController::class, 'update');
     $router->get('/permissions/{id}/delete', PermissionController::class, 'delete');
 
-    // Role Management Routes
-    $router->get('/roles', RoleController::class, 'index');
-    $router->get('/roles/create', RoleController::class, 'create');
-    $router->post('/roles', RoleController::class, 'store');
-    $router->get('/roles/{id}', RoleController::class, 'show');
-    $router->get('/roles/{id}/edit', RoleController::class, 'edit');
-    $router->post('/roles/{id}', RoleController::class, 'update');
-    $router->get('/roles/{id}/delete', RoleController::class, 'delete');
+               // Role Management Routes
+           $router->get('/roles', RoleController::class, 'index');
+           $router->get('/roles/create', RoleController::class, 'create');
+           $router->post('/roles', RoleController::class, 'store');
+           $router->get('/roles/{id}', RoleController::class, 'show');
+           $router->get('/roles/{id}/edit', RoleController::class, 'edit');
+           $router->post('/roles/{id}', RoleController::class, 'update');
+           $router->get('/roles/{id}/delete', RoleController::class, 'delete');
+
+           // User-Role Management Routes
+           $router->get('/user-role', UserRoleController::class, 'index');
+           $router->get('/user-role/{id}', UserRoleController::class, 'show');
+           $router->post('/user-role/assign', UserRoleController::class, 'assignRole');
+           $router->post('/user-role/remove', UserRoleController::class, 'removeRole');
+           $router->post('/user-role/bulk-assign', UserRoleController::class, 'bulkAssign');
+           $router->post('/user-role/{id}/sync', UserRoleController::class, 'syncRoles');
 
     // Debug logging
     file_put_contents($logFile, "[$timestamp] Routes: User, Permission, and Role routes registered\n", FILE_APPEND | LOCK_EX);

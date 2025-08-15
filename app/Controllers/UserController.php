@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\User;
+use App\Models\Role;
 use Core\Controller;
 use Core\Session;
 use App\Helpers\Notification;
@@ -31,9 +32,13 @@ class UserController extends Controller
             $this->redirect('/login');
         }
 
+        // Get all available roles for the form
+        $roles = Role::all();
+        
         return $this->view('users.create', [
             'title' => 'Create User | Admin Panel',
-            'active' => 'users'
+            'active' => 'users',
+            'roles' => $roles
         ]);
     }
 
@@ -49,7 +54,7 @@ class UserController extends Controller
         $lastName = $_POST['last_name'] ?? '';
         $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
-        $role = $_POST['role'] ?? 'user';
+        $roles = $_POST['roles'] ?? [];
 
         if (empty($firstName) || empty($lastName) || empty($email) || empty($password)) {
             Notification::error('First name, last name, email, and password are required');
@@ -64,16 +69,22 @@ class UserController extends Controller
 
         try {
             // Create user
-            User::create([
+            $user = User::create([
                 'first_name' => $firstName,
                 'middle_name' => $middleName,
                 'last_name' => $lastName,
                 'email' => $email,
                 'password' => password_hash($password, PASSWORD_DEFAULT),
-                'role' => $role,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             ]);
+
+            // Assign roles if provided
+            if (!empty($roles) && is_array($roles)) {
+                foreach ($roles as $roleId) {
+                    $user->assignRole($roleId);
+                }
+            }
 
             Notification::success('User created successfully');
             $this->redirect('/users');
@@ -96,10 +107,14 @@ class UserController extends Controller
             $this->redirect('/users');
         }
 
+        // Get all available roles for the form
+        $roles = Role::all();
+        
         return $this->view('users.edit', [
             'title' => 'Edit User | Admin Panel',
             'user' => $user,
-            'active' => 'users'
+            'active' => 'users',
+            'roles' => $roles
         ]);
     }
 
@@ -121,7 +136,7 @@ class UserController extends Controller
         $middleName = $_POST['middle_name'] ?? '';
         $lastName = $_POST['last_name'] ?? '';
         $email = $_POST['email'] ?? '';
-        $role = $_POST['role'] ?? 'user';
+        $roles = $_POST['roles'] ?? [];
         $password = $_POST['password'] ?? '';
 
         if (empty($firstName) || empty($lastName) || empty($email)) {
@@ -141,7 +156,6 @@ class UserController extends Controller
                 'middle_name' => $middleName,
                 'last_name' => $lastName,
                 'email' => $email,
-                'role' => $role,
                 'updated_at' => date('Y-m-d H:i:s')
             ];
 
@@ -151,6 +165,11 @@ class UserController extends Controller
             }
 
             $user->update($updateData);
+
+            // Update user roles
+            if (is_array($roles)) {
+                $user->syncRoles($roles);
+            }
 
             Notification::success('User updated successfully');
             $this->redirect('/users');

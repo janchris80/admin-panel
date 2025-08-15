@@ -14,49 +14,13 @@ class Database
     {
         if (self::$connection === null) {
             try {
-                $connection = self::getConnectionType();
-                
-                if ($connection === 'sqlite') {
-                    self::connectSQLite();
-                } else {
-                    self::connectDatabase();
-                }
-                
+                self::connectDatabase();
             } catch (PDOException $e) {
                 throw new \Exception("Database connection failed: " . $e->getMessage());
             }
         }
         
         return self::$connection;
-    }
-
-    private static function connectSQLite(): void
-    {
-        $appEnv = Env::get('APP_ENV', 'local');
-        
-        // Only use SQLite for local/staging environments
-        if (!in_array($appEnv, ['local', 'staging'])) {
-            throw new \Exception("SQLite is only allowed for local/staging environments. Current environment: $appEnv");
-        }
-        
-        $dbPath = Env::get('DB_PATH', __DIR__ . '/../../database/app.sqlite');
-        $dbDir = dirname($dbPath);
-        
-        // Ensure database directory exists
-        if (!is_dir($dbDir)) {
-            mkdir($dbDir, 0755, true);
-        }
-        
-        // Create SQLite connection
-        $dsn = "sqlite:" . $dbPath;
-        self::$connection = new PDO($dsn);
-        
-        // Set PDO attributes for better error handling
-        self::$connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        self::$connection->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        
-        // Enable foreign keys
-        self::$connection->exec('PRAGMA foreign_keys = ON');
     }
 
     private static function connectDatabase(): void
@@ -88,25 +52,13 @@ class Database
         self::$connection = null;
     }
 
-    public static function getConnectionType(): string
-    {
-        return Env::get('DB_CONNECTION', 'mysql');
-    }
 
-    public static function tableExists(string $tableName): bool
+
+        public static function tableExists(string $tableName): bool
     {
         try {
             $connection = self::getConnection();
-            $connectionType = self::getConnectionType();
-
-            if ($connectionType === 'sqlite') {
-                $stmt = $connection->prepare(
-                    "SELECT name FROM sqlite_master WHERE type='table' AND name = ?"
-                );
-                $stmt->execute([$tableName]);
-                return (bool) $stmt->fetchColumn();
-            }
-
+            
             // MySQL: check INFORMATION_SCHEMA against the active schema
             $stmt = $connection->prepare(
                 "SELECT 1
@@ -127,7 +79,7 @@ class Database
     public static function getConfig(): array
     {
         return [
-            'connection' => Env::get('DB_CONNECTION', 'mysql'),
+            'connection' => 'mysql',
             'host' => Env::get('DB_HOST', '127.0.0.1'),
             'port' => Env::get('DB_PORT', '3306'),
             'database' => Env::get('DB_DATABASE', 'admin_panel'),
