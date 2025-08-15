@@ -222,12 +222,12 @@ $active = 'roles';
                                     <div class="flex-shrink-0 h-8 w-8">
                                         <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
                                             <span class="text-sm font-medium text-white">
-                                                <?= strtoupper(substr($user->name, 0, 1)) ?>
+                                                <?= strtoupper(substr($user->getName(), 0, 1)) ?>
                                             </span>
                                         </div>
                                     </div>
                                     <div class="ml-4">
-                                        <div class="text-sm font-medium text-gray-900"><?= $user->name ?></div>
+                                        <div class="text-sm font-medium text-gray-900"><?= $user->getName() ?></div>
                                         <div class="text-sm text-gray-500">ID: <?= $user->id ?></div>
                                     </div>
                                 </div>

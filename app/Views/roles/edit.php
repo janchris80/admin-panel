@@ -103,7 +103,19 @@ $active = 'roles';
             <div class="border-t border-gray-200 pt-6">
                 <h4 class="text-md font-medium text-gray-900 mb-4">Assign Permissions</h4>
                 
+                <!-- Debug Info -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-md p-4 mb-4">
+                    <p class="text-sm text-yellow-800">
+                        <strong>Debug Info:</strong><br>
+                        Total Permissions: <?= count($permissions) ?><br>
+                        Total Modules: <?= count($modules) ?><br>
+                        Current Role Permissions: <?= count($rolePermissionIds) ?><br>
+                        Modules: <?= implode(', ', $modules) ?>
+                    </p>
+                </div>
+                
                 <!-- Module Tabs -->
+                <?php if (!empty($modules) && !empty($permissions)): ?>
                 <div class="border-b border-gray-200 mb-4">
                     <nav class="-mb-px flex space-x-8" aria-label="Tabs">
                         <?php foreach ($modules as $module): ?>
@@ -119,8 +131,20 @@ $active = 'roles';
                         <?php endforeach; ?>
                     </nav>
                 </div>
+                <?php else: ?>
+                <div class="bg-red-50 border border-red-200 rounded-md p-4 mb-4">
+                    <p class="text-sm text-red-800">
+                        <strong>⚠️ No Permissions Available:</strong><br>
+                        There are no permissions in the database. Please create some permissions first.
+                    </p>
+                    <a href="/permissions/create" class="inline-flex items-center px-3 py-2 mt-2 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Create Permission
+                    </a>
+                </div>
+                <?php endif; ?>
 
                 <!-- Permissions by Module -->
+                <?php if (!empty($modules) && !empty($permissions)): ?>
                 <?php foreach ($modules as $module): ?>
                 <div id="module-<?= $module ?>" class="module-content <?= $module === 'users' ? '' : 'hidden' ?>">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -141,8 +165,10 @@ $active = 'roles';
                     </div>
                 </div>
                 <?php endforeach; ?>
+                <?php endif; ?>
 
                 <!-- Quick Actions -->
+                <?php if (!empty($modules) && !empty($permissions)): ?>
                 <div class="mt-4 flex space-x-2">
                     <button type="button" onclick="selectAllPermissions()" class="text-sm text-blue-600 hover:text-blue-800">
                         <i class="fas fa-check-double mr-1"></i>Select All
@@ -154,6 +180,7 @@ $active = 'roles';
                         <i class="fas fa-undo mr-1"></i>Restore Current
                     </button>
                 </div>
+                <?php endif; ?>
             </div>
 
             <!-- Form Actions -->

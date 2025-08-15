@@ -103,7 +103,7 @@ class Role extends Model
     {
         $db = \Core\Database::getConnection();
         $stmt = $db->prepare("
-            INSERT OR IGNORE INTO role_permissions (role_id, permission_id, created_at, updated_at) 
+            INSERT IGNORE INTO role_permissions (role_id, permission_id, created_at, updated_at) 
             VALUES (?, ?, ?, ?)
         ");
         

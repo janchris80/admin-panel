@@ -57,7 +57,7 @@ class UserRoleController extends Controller
         });
         
         return $this->view('user_role.show', [
-            'title' => 'User Roles: ' . $user->name . ' | Admin Panel',
+            'title' => 'User Roles: ' . $user->getName() . ' | Admin Panel',
             'user' => $user,
             'userRoles' => $userRoles,
             'availableRoles' => $availableRoles,
@@ -99,7 +99,7 @@ class UserRoleController extends Controller
             // Assign role to user
             $user->assignRole($role->id);
             
-            Notification::success("Role '{$role->name}' assigned to '{$user->name}' successfully");
+            Notification::success("Role '{$role->name}' assigned to '{$user->getName()}' successfully");
             $this->redirect("/user-role/{$userId}");
             
         } catch (\Exception $e) {
@@ -148,7 +148,7 @@ class UserRoleController extends Controller
             // Remove role from user
             $user->removeRole($role->id);
             
-            Notification::success("Role '{$role->name}' removed from '{$user->name}' successfully");
+            Notification::success("Role '{$role->name}' removed from '{$user->getName()}' successfully");
             $this->redirect("/user-role/{$userId}");
             
         } catch (\Exception $e) {
@@ -230,7 +230,7 @@ class UserRoleController extends Controller
             // Sync user roles (replace all existing roles with new selection)
             $user->syncRoles($roleIds);
             
-            Notification::success("Roles updated successfully for '{$user->name}'");
+            Notification::success("Roles updated successfully for '{$user->getName()}'");
             $this->redirect("/user-role/{$userId}");
             
         } catch (\Exception $e) {

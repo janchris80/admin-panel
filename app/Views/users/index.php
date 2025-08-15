@@ -46,7 +46,7 @@ $active = 'users';
                                     </div>
                                 </div>
                                 <div class="ml-4">
-                                    <div class="text-sm font-medium text-gray-900"><?= ($user->name) ?></div>
+                                    <div class="text-sm font-medium text-gray-900"><?= ($user->getName()) ?></div>
                                     <div class="text-sm text-gray-500">ID: <?= $user->id ?></div>
                                 </div>
                             </div>
