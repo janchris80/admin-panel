@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="PublishConfigData" remoteFilesAllowedToDisappearOnAutoupload="false">
+  <component name="PublishConfigData" autoUpload="On explicit save action" serverName="panel" autoUploadExternalChanges="true">
     <serverData>
       <paths name="1625forswoole.talkapoo.com">
         <serverdata>
@@ -93,6 +93,13 @@
           </mappings>
         </serverdata>
       </paths>
+      <paths name="crm.rvbusinesstech.com">
+        <serverdata>
+          <mappings>
+            <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
       <paths name="davismountainrvpark.com">
         <serverdata>
           <mappings>
@@ -149,6 +156,13 @@
           </mappings>
         </serverdata>
       </paths>
+      <paths name="master">
+        <serverdata>
+          <mappings>
+            <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
       <paths name="members.rvbusinesstech.com">
         <serverdata>
           <mappings>
@@ -167,6 +181,13 @@
         <serverdata>
           <mappings>
             <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
+      <paths name="panel">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>
@@ -192,13 +213,6 @@
         </serverdata>
       </paths>
       <paths name="rivervalleycampground.com">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="rvbtsystem.com">
         <serverdata>
           <mappings>
             <mapping local="$PROJECT_DIR$" web="/" />
@@ -234,5 +248,6 @@
         </serverdata>
       </paths>
     </serverData>
+    <option name="myAutoUpload" value="ON_EXPLICIT_SAVE" />
   </component>
 </project>

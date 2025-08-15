@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="d8fc9e18-bffb-4216-bbae-e252c0f6a007" name="master">
+        <fileTransfer rootFolder="/var/www/vhosts/rvbtsystem/master.rvbtsystem.com/" accessType="SFTP" host="74.208.11.103" port="22" sshConfigId="7c697217-96e1-4402-87e8-188c3c5b2b66" sshConfig="root@74.208.11.103:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="e62ed672-5460-481b-b1ec-d99b40ffe10c" name="panel">
+        <fileTransfer rootFolder="/var/www/vhosts/rvbtsystem.com/httpdocs/" accessType="SFTP" host="74.208.11.103" port="22" sshConfigId="7c697217-96e1-4402-87e8-188c3c5b2b66" sshConfig="root@74.208.11.103:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+    <groups>
+      <group>
+        <name>master server</name>
+        <servers>
+          <name value="master" />
+          <name value="panel" />
+        </servers>
+      </group>
+    </groups>
+  </component>
+</project>

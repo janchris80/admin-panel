@@ -13,6 +13,8 @@
         button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
         button:hover { background: #0056b3; }
         .welcome { text-align: center; margin-bottom: 30px; color: #333; }
+        .error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #f5c6cb; }
+        .demo-info { background: #d1ecf1; color: #0c5460; padding: 10px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #bee5eb; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -22,10 +24,20 @@
             <p>Please sign in to continue</p>
         </div>
         
+        <?php if (isset($error)): ?>
+            <div class="error"><?= htmlspecialchars($error) ?></div>
+        <?php endif; ?>
+        
+        <div class="demo-info">
+            <strong>Demo Login:</strong><br>
+            Email: admin@example.com<br>
+            Password: password
+        </div>
+        
         <form method="POST" action="/login">
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
             </div>
             
             <div class="form-group">
