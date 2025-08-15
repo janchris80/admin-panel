@@ -38,7 +38,14 @@ abstract class Model
 
     public static function all(): array
     {
-        return static::query()->get();
+        $results = static::query()->get();
+        $models = [];
+        
+        foreach ($results as $result) {
+            $models[] = new static($result);
+        }
+        
+        return $models;
     }
 
     public static function find(int $id)

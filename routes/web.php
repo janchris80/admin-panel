@@ -2,6 +2,7 @@
 
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
+use App\Controllers\UserController;
 
 return function (Core\Router $router) {
     // Basic route for testing
@@ -19,8 +20,15 @@ return function (Core\Router $router) {
     // Logout route
     $router->get('/logout', AuthController::class, 'logout');
     
-    // Placeholder routes for navigation (will be implemented later)
-    $router->get('/users', function() { return "Users Management - Coming Soon!"; });
+    // User Management Routes
+    $router->get('/users', UserController::class, 'index');
+    $router->get('/users/create', UserController::class, 'create');
+    $router->post('/users', UserController::class, 'store');
+    $router->get('/users/{id}/edit', UserController::class, 'edit');
+    $router->post('/users/{id}', UserController::class, 'update');
+    $router->get('/users/{id}/delete', UserController::class, 'delete');
+    
+    // Placeholder routes for other features (will be implemented later)
     $router->get('/servers', function() { return "Server Management - Coming Soon!"; });
     $router->get('/file-comparison', function() { return "File Comparison - Coming Soon!"; });
     $router->get('/notifications', function() { return "Notifications - Coming Soon!"; });
