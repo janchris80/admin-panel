@@ -15,14 +15,17 @@ class Controller
         // Extract data to make variables available in view
         extract($data);
         
+        // Check if layout is specified in data
+        $layoutToUse = $data['layout'] ?? $layout;
+        
         // Start output buffering for view content
         ob_start();
         require_once $viewPath;
         $content = ob_get_clean();
 
         // If layout is specified, wrap content in layout
-        if ($layout) {
-            $layoutPath = "../app/Views/" . str_replace('.', '/', $layout) . ".php";
+        if ($layoutToUse) {
+            $layoutPath = "../app/Views/" . str_replace('.', '/', $layoutToUse) . ".php";
             
             if (file_exists($layoutPath)) {
                 ob_start();

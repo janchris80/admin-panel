@@ -12,7 +12,8 @@ class AuthController extends Controller
     public function showLoginForm(): string
     {
         return $this->view('auth.login', [
-            'title' => 'Login | Admin Panel'
+            'title' => 'Login | Admin Panel',
+            'layout' => 'layouts/login'
         ]);
     }
 
@@ -26,7 +27,8 @@ class AuthController extends Controller
         if (empty($email) || empty($password)) {
             return $this->view('auth.login', [
                 'title' => 'Login | Admin Panel',
-                'error' => 'Please fill in all fields'
+                'error' => 'Please fill in all fields',
+                'layout' => 'login'
             ]);
         }
 
@@ -49,14 +51,110 @@ class AuthController extends Controller
                 // Login failed
                 return $this->view('auth.login', [
                     'title' => 'Login | Admin Panel',
-                    'error' => 'Invalid email or password'
+                    'error' => 'Invalid email or password',
+                    'layout' => 'login'
                 ]);
             }
         } catch (Exception $e) {
             // Database error
             return $this->view('auth.login', [
                 'title' => 'Login | Admin Panel',
-                'error' => 'Database error: ' . $e->getMessage()
+                'error' => 'Database error: ' . $e->getMessage(),
+                'layout' => 'login'
+            ]);
+        }
+    }
+
+    public function showRegisterForm(): string
+    {
+        return $this->view('auth.register', [
+            'title' => 'Register | Admin Panel',
+            'layout' => 'login'
+        ]);
+    }
+
+    public function register(): mixed
+    {
+        // Get form data
+        $firstName = $_POST['first_name'] ?? '';
+        $lastName = $_POST['last_name'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $password = $_POST['password'] ?? '';
+        $passwordConfirm = $_POST['password_confirm'] ?? '';
+        $terms = isset($_POST['terms']);
+
+        // Validation
+        if (empty($firstName) || empty($lastName) || empty($email) || empty($password) || empty($passwordConfirm)) {
+            return $this->view('auth.register', [
+                'title' => 'Register | Admin Panel',
+                'error' => 'Please fill in all fields',
+                'layout' => 'login'
+            ]);
+        }
+
+        if ($password !== $passwordConfirm) {
+            return $this->view('auth.register', [
+                'title' => 'Register | Admin Panel',
+                'error' => 'Passwords do not match',
+                'layout' => 'login'
+            ]);
+        }
+
+        if (strlen($password) < 6) {
+            return $this->view('auth.register', [
+                'title' => 'Register | Admin Panel',
+                'error' => 'Password must be at least 6 characters long',
+                'layout' => 'login'
+            ]);
+        }
+
+        if (!$terms) {
+            return $this->view('auth.register', [
+                'title' => 'Register | Admin Panel',
+                'error' => 'Please agree to the Terms and Conditions',
+                'layout' => 'login'
+            ]);
+        }
+
+        try {
+            // Check if email already exists
+            if (User::emailExists($email)) {
+                return $this->view('auth.register', [
+                    'title' => 'Register | Admin Panel',
+                    'error' => 'Email already exists',
+                    'layout' => 'login'
+                ]);
+            }
+
+            // Create user
+            $user = User::create([
+                'first_name' => $firstName,
+                'last_name' => $lastName,
+                'email' => $email,
+                'password' => password_hash($password, PASSWORD_DEFAULT),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s')
+            ]);
+
+            if ($user) {
+                // Redirect to login with success message
+                Session::set('notification', [
+                    'message' => 'Account created successfully! Please log in.',
+                    'type' => 'success'
+                ]);
+                $this->redirect('/login');
+            } else {
+                return $this->view('auth.register', [
+                    'title' => 'Register | Admin Panel',
+                    'error' => 'Failed to create account',
+                    'layout' => 'login'
+                ]);
+            }
+        } catch (Exception $e) {
+            return $this->view('auth.register', [
+                'title' => 'Register | Admin Panel',
+                'error' => 'Database error: ' . $e->getMessage(),
+                'layout' => 'login'
             ]);
         }
     }

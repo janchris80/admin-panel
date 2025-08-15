@@ -2,12 +2,12 @@
 
 namespace App\Controllers;
 
-use App\Models\Role;
+use App\Helpers\Notification;
+use App\Helpers\PermissionHelper;
 use App\Models\Permission;
+use App\Models\Role;
 use Core\Controller;
 use Core\Session;
-use App\Helpers\Notification;
-use App\Helpers\RBAC;
 
 class RoleController extends Controller
 {
@@ -17,11 +17,11 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.view');
-        
+
+        PermissionHelper::requirePermission('roles.view');
+
         $roles = Role::all();
-        
+
         return $this->view('roles.index', [
             'title' => 'Role Management | Admin Panel',
             'roles' => $roles,
@@ -34,12 +34,12 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.create');
-        
+
+        PermissionHelper::requirePermission('roles.create');
+
         $permissions = Permission::all();
         $modules = Permission::getModules();
-        
+
         return $this->view('roles.create', [
             'title' => 'Create Role | Admin Panel',
             'permissions' => $permissions,
@@ -53,9 +53,9 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.create');
-        
+
+        PermissionHelper::requirePermission('roles.create');
+
         // Validate input
         $name = $_POST['name'] ?? '';
         $slug = $_POST['slug'] ?? '';
@@ -105,11 +105,11 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.edit');
-        
+
+        PermissionHelper::requirePermission('roles.edit');
+
         $role = Role::find($id);
-        
+
         if (!$role) {
             Notification::error('Role not found');
             $this->redirect('/roles');
@@ -136,11 +136,11 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.edit');
-        
+
+        PermissionHelper::requirePermission('roles.edit');
+
         $role = Role::find($id);
-        
+
         if (!$role) {
             Notification::error('Role not found');
             $this->redirect('/roles');
@@ -191,11 +191,11 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.delete');
-        
+
+        PermissionHelper::requirePermission('roles.delete');
+
         $role = Role::find($id);
-        
+
         if (!$role) {
             Notification::error('Role not found');
             $this->redirect('/roles');
@@ -222,11 +222,11 @@ class RoleController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
-        
-        RBAC::requirePermission('roles.view');
-        
+
+        PermissionHelper::requirePermission('roles.view');
+
         $role = Role::find($id);
-        
+
         if (!$role) {
             Notification::error('Role not found');
             $this->redirect('/roles');

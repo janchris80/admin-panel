@@ -7,6 +7,7 @@ use App\Models\Role;
 use Core\Controller;
 use Core\Session;
 use App\Helpers\Notification;
+use App\Helpers\PermissionHelper;
 
 class UserController extends Controller
 {
@@ -16,6 +17,9 @@ class UserController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
+
+        // Check permission
+        PermissionHelper::requirePermission('users.view');
 
         $users = User::all();
         
@@ -32,6 +36,9 @@ class UserController extends Controller
             $this->redirect('/login');
         }
 
+        // Check permission
+        PermissionHelper::requirePermission('users.create');
+
         // Get all available roles for the form
         $roles = Role::all();
         
@@ -47,6 +54,9 @@ class UserController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
+
+        // Check permission
+        PermissionHelper::requirePermission('users.create');
 
         // Validate input
         $firstName = $_POST['first_name'] ?? '';
@@ -99,6 +109,9 @@ class UserController extends Controller
         if (!Session::has('user')) {
             $this->redirect('/login');
         }
+
+        // Check permission
+        PermissionHelper::requirePermission('users.edit');
 
         $user = User::find($id);
         

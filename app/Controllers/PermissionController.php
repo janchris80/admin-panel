@@ -6,7 +6,7 @@ use App\Models\Permission;
 use Core\Controller;
 use Core\Session;
 use App\Helpers\Notification;
-use App\Helpers\RBAC;
+use App\Helpers\PermissionHelper;
 
 class PermissionController extends Controller
 {
@@ -17,7 +17,7 @@ class PermissionController extends Controller
             $this->redirect('/login');
         }
         
-        RBAC::requirePermission('permissions.view');
+        PermissionHelper::requirePermission('permissions.view');
         
         $permissions = Permission::all();
         
@@ -34,7 +34,7 @@ class PermissionController extends Controller
             $this->redirect('/login');
         }
         
-        RBAC::requirePermission('permissions.create');
+        PermissionHelper::requirePermission('permissions.create');
         
         return $this->view('permissions.create', [
             'title' => 'Create Permission | Admin Panel',
@@ -48,7 +48,7 @@ class PermissionController extends Controller
             $this->redirect('/login');
         }
         
-        RBAC::requirePermission('permissions.create');
+        PermissionHelper::requirePermission('permissions.create');
         
         // Validate input
         $name = $_POST['name'] ?? '';
@@ -92,7 +92,7 @@ class PermissionController extends Controller
             $this->redirect('/login');
         }
         
-        RBAC::requirePermission('permissions.edit');
+        PermissionHelper::requirePermission('permissions.edit');
         
         $permission = Permission::find($id);
         
@@ -114,7 +114,7 @@ class PermissionController extends Controller
             $this->redirect('/login');
         }
         
-        RBAC::requirePermission('permissions.edit');
+        PermissionHelper::requirePermission('permissions.edit');
         
         $permission = Permission::find($id);
         
@@ -164,7 +164,7 @@ class PermissionController extends Controller
             $this->redirect('/login');
         }
         
-        RBAC::requirePermission('permissions.delete');
+        PermissionHelper::requirePermission('permissions.delete');
         
         $permission = Permission::find($id);
         
