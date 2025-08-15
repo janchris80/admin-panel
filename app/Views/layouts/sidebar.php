@@ -1,81 +1,81 @@
-<aside id="default-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0 border-r" aria-label="Sidebar">
-   <div class="h-full py-4 overflow-y-auto bg-gray-100 flex flex-col">
+<aside id="default-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0 border-r border-gray-200" aria-label="Sidebar">
+   <div class="h-full py-4 overflow-y-auto bg-white shadow-lg flex flex-col">
       <ul class="flex-1 space-y-2.5 font-medium">
-         <li class="border-b mb-4">
+         <li class="border-b border-gray-200 mb-4">
             <a href="/" class="sm:py-6 py-4 grid place-items-center">
-                <div class="h-12 w-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                <div class="h-12 w-12 bg-blue-600 rounded-lg flex items-center justify-center shadow-md">
                     <i class="fas fa-shield-alt text-white text-2xl"></i>
                 </div>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/dashboard" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "dashboard" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-tachometer-alt shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Dashboard</span>
+         <li class="px-4">
+            <a href="/dashboard" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "dashboard" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-tachometer-alt w-5 h-5 mr-3 <?= $active === "dashboard" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Dashboard</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/users" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "users" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-users shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Users</span>
+         <li class="px-4">
+            <a href="/users" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "users" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-users w-5 h-5 mr-3 <?= $active === "users" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Users</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/servers" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "servers" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-server shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Servers</span>
-               <span class="inline-flex items-center justify-center size-5 text-[0.7rem] font-bold rounded-full bg-destructive/90 !text-white">1</span>
+         <li class="px-4">
+            <a href="/servers" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "servers" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-server w-5 h-5 mr-3 <?= $active === "servers" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Servers</span>
+               <span class="ml-auto inline-flex items-center justify-center w-5 h-5 text-xs font-bold rounded-full bg-red-500 text-white">1</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/file-comparison" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "file_comparison" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-file-code shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">File Comparison</span>
+         <li class="px-4">
+            <a href="/file-comparison" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "file_comparison" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-file-code w-5 h-5 mr-3 <?= $active === "file_comparison" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">File Comparison</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/notifications" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "notifications" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-bell shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Notifications</span>
+         <li class="px-4">
+            <a href="/notifications" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "notifications" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-bell w-5 h-5 mr-3 <?= $active === "notifications" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Notifications</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/system-search" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "system_search" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-search shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">System Search</span>
+         <li class="px-4">
+            <a href="/system-search" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "system_search" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-search w-5 h-5 mr-3 <?= $active === "system_search" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">System Search</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/permissions" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "permissions" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-shield-alt shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Permissions</span>
+         <li class="px-4">
+            <a href="/permissions" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "permissions" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-shield-alt w-5 h-5 mr-3 <?= $active === "permissions" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Permissions</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/migration-panel" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "migration_panel" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-database shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Migration Panel</span>
+         <li class="px-4">
+            <a href="/migration-panel" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "migration_panel" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-database w-5 h-5 mr-3 <?= $active === "migration_panel" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Migration Panel</span>
             </a>
          </li>
          
-         <li class="ms:px-6 px-4">
-            <a href="/backups" class="flex items-center py-2 px-2.5 rounded-lg group <?= $active === "backups" ? "bg-primary/60 [&_*]:text-primary-foreground hover:bg-primary/80 active" : "hover:bg-gray-300/60 hover:[&_*]:text-gray-700" ?>">
-               <i class="fas fa-download shrink-0 size-6 transition-colors duration-75 text-gray-500"></i>
-               <span class="flex-1 ms-3 font-semibold whitespace-nowrap transition-colors duration-75 text-gray-500">Backups</span>
+         <li class="px-4">
+            <a href="/backups" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "backups" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+               <i class="fas fa-download w-5 h-5 mr-3 <?= $active === "backups" ? "text-blue-600" : "text-gray-500" ?>"></i>
+               <span class="font-medium">Backups</span>
             </a>
          </li>
       </ul>
       
-      <div class="text-center">
-         <p class="text-xs text-muted-foreground">&copy; <?php echo date('Y'); ?> Admin Panel</p>
+      <div class="px-4 py-3 border-t border-gray-200">
+         <p class="text-xs text-gray-500 text-center">&copy; <?php echo date('Y'); ?> Admin Panel</p>
       </div>
    </div>
 </aside>
