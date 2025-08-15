@@ -27,7 +27,7 @@ return new class extends Migration
     {
         \$database = Database::getInstance();
         \$sql = '
-            CREATE TABLE " . strtolower($migrationName) . " (
+            CREATE TABLE IF NOT EXISTS " . strtolower($migrationName) . " (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

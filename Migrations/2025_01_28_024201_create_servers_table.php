@@ -10,7 +10,7 @@ class CreateServersTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE servers (
+             CREATE TABLE IF NOT EXISTS servers (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 name VARCHAR(255) NOT NULL,
                 host VARCHAR(255) NOT NULL,  -- IP or hostname of the server

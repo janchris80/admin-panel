@@ -28,3 +28,8 @@ function view(string $path, array $data = [], $layout = 'layouts/base'): string
 {
     return Helper::view($path, $data, $layout);
 }
+
+function response(): \Core\Response
+{
+    return (new App\Helpers\Helper)->response();
+}

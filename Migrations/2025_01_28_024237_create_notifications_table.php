@@ -10,7 +10,7 @@ class CreateNotificationsTable
     {
         $database = Database::getInstance();
         $sql = "
-            CREATE TABLE notifications (
+             CREATE TABLE IF NOT EXISTS notifications (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 user_id INT NOT NULL,
                 message TEXT NOT NULL,

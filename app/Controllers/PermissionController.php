@@ -2,14 +2,18 @@
 
 namespace App\Controllers;
 
+use App\Models\User;
 use Core\Controller;
 
 class PermissionController extends Controller
 {
     public function index()
     {
+        $users = User::all()->toArray();
+
+        dump($users);
         // Code to show all Permission records
-        return $this->view('permission.index');
+        return $this->view('permission.index', compact('users'));
     }
 
     public function create()

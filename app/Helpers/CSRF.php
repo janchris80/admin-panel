@@ -28,4 +28,10 @@ class CSRF
     {
         return '<input type="hidden" name="_csrf_token" value="' . htmlspecialchars(self::generateCsrfToken()) . '">';
     }
+
+    // Add CSRF token as a meta tag in the <head> section
+    public static function csrfMetaTag(): string
+    {
+        return '<meta name="csrf-token" content="' . htmlspecialchars(self::generateCsrfToken()) . '">';
+    }
 }

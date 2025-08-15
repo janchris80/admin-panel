@@ -10,7 +10,7 @@ class CreateSystemSearchesTable
     {
         $database = Database::getInstance();
         $sql = "
-            CREATE TABLE system_searches (
+             CREATE TABLE IF NOT EXISTS system_searches (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 query VARCHAR(255) NOT NULL,
                 results_count INT DEFAULT 0,

@@ -21,7 +21,7 @@ class Controller
         }
 
         // Pass flash message to the view
-        $data['flashMessage'] = $flashMessage;
+        $data['flash_message'] = $flashMessage;
 
         $viewPath = "../app/views/" . str_replace('.', '/', $view) . ".php";
         $layoutPath = "../app/views/" . str_replace('.', '/', $layout) . ".php";

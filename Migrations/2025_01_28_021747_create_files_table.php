@@ -10,7 +10,7 @@ class CreateFilesTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE files (
+             CREATE TABLE IF NOT EXISTS files (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 file_name VARCHAR(255) NOT NULL,
                 file_path TEXT NOT NULL,

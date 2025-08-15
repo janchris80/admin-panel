@@ -7,21 +7,36 @@ use Core\Model;
 class User extends Model
 {
     protected static $table = 'users';
+    protected static $timestamps = true;
+    protected static $softDelete = true;
+    protected static $hidden = ['password', 'remember_token']; // Hide the password field
 
-    public static function getUserByEmail($email)
+    public function getUserByEmail($email)
     {
-        return self::where('email', '=', $email)
-            ->first();
+        // Use static::where(...) to get the BuilderProxy
+        return static::where('email', '=', $email)->first();
     }
 
     // Set the remember token for a user
     public function setRememberToken($userId, $token)
     {
-        return $this->update($userId, ['remember_token' => $token]);
+        $user = static::find($userId);
+        if ($user) {
+            $user->remember_token = $token;
+            $user->save(); // calls performUpdate()
+            return $user;
+        }
+        return null;
     }
+
 
     public static function getUserByRememberToken($token)
     {
         return self::where('remember_token', '=', $token)->first();
+    }
+
+    public function getFullNameAttribute()
+    {
+        return trim("{$this->first_name} {$this->middle_name} {$this->last_name}");
     }
 }

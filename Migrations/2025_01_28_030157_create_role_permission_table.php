@@ -10,7 +10,7 @@ class CreateRolePermissionTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE role_permission (
+             CREATE TABLE IF NOT EXISTS role_permission (
                 role_id INT NOT NULL,
                 permission_id INT NOT NULL,
                 FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE,

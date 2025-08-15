@@ -13,7 +13,18 @@ class ServerController extends Controller
 {
     public function index()
     {
-        $servers = Server::all();
+        $servers = [];
+        foreach (Server::all() as $server) {
+            try {
+                // Use the service to get server stats
+                $serverService = new ServerService();
+                $serverStats = $serverService->getServerHealth($server->id);
+                $servers[] = $serverStats;
+            } catch (Exception $e) {
+                // Handle errors, possibly log them
+                $errors = ErrorHandler::format($e->getMessage());
+            }
+        }
 
         return $this->view('server.index', compact('servers'));
     }
@@ -50,15 +61,52 @@ class ServerController extends Controller
         try {
             // Use the service to get server stats
             $serverService = new ServerService();
-            $serverStats = $serverService->getServerStats($id);
+            $serverStats = $serverService->getServerHealth($id);
 
-            dd($serverStats);
-            // Pass data to the view
             return $this->view('server.stats', compact('serverStats'));
         } catch (Exception $e) {
             // Handle errors, possibly log them
             $errors = ErrorHandler::format($e->getMessage());
             return $this->view('server.error', compact('errors'));
         }
+    }
+
+    public function streamStats($serverId)
+    {
+        // Set headers for Server-Sent Events (SSE)
+        header('Content-Type: text/event-stream');
+        header('Cache-Control: no-cache');
+        header('Connection: keep-alive');
+
+        // Create an instance of ServerService
+        $serverService = new ServerService();
+
+        try {
+            // Continuously fetch and stream stats
+            foreach ($serverService->getServerStats($serverId) as $stats) {
+                echo "data: " . json_encode($stats) . "\n\n";
+                ob_flush();
+                flush();
+
+                // Break the loop if the client disconnects
+                if (connection_aborted()) {
+                    break;
+                }
+            }
+        } catch (Exception $e) {
+            echo "data: " . json_encode(['error' => $e->getMessage()]) . "\n\n";
+            ob_flush();
+            flush();
+        }
+    }
+
+    public function dis()
+    {
+        return $this->view('server.dis');
+    }
+
+    public function test($id, $ip, Request $request)
+    {
+        dd($id, $ip, $request->all());
     }
 }

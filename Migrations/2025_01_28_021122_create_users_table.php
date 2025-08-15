@@ -10,7 +10,7 @@ class CreateUsersTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE users (
+             CREATE TABLE IF NOT EXISTS users (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 first_name VARCHAR(255) NOT NULL,
                 middle_name VARCHAR(255) NULL,

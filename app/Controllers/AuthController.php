@@ -125,16 +125,16 @@ class AuthController extends Controller
             $user = $userModel->getUserByEmail($request->input('email'));
 
             // Verify credentials
-            if (!$user || !password_verify($request->input('password'), $user['password'])) {
+            if (!$user || !password_verify($request->input('password'), $user->password)) {
                 throw new Exception('Invalid credentials.');
             }
 
             // Store user data in session (excluding the password)
             Session::set('user', [
-                'id' => $user['id'],
-                'email' => $user['email'],
-                'name' => $user['name'],
-                'role' => $user['role'],
+                'id' => $user->id,
+                'email' => $user->email,
+                'name' => $user->name,
+                'role' => $user->role,
             ]);
 
             // Handle "Remember Me" functionality
@@ -142,7 +142,7 @@ class AuthController extends Controller
                 // Generate a unique token for "Remember Me"
                 $rememberToken = bin2hex(random_bytes(64));  // 64 bytes = 128 chars
                 // Store the token in the database (associated with the user)
-                $userModel->setRememberToken($user['id'], $rememberToken);
+                $userModel->setRememberToken($user->id, $rememberToken);
 
                 // Set the token in a cookie (expires in 30 days)
                 setcookie('remember_token', $rememberToken, time() + 60 * 60 * 24 * 30, '/');

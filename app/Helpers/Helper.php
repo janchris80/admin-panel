@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use Core\Controller;
+use Core\Response;
 use Core\Session;
 use Symfony\Component\VarDumper\VarDumper;
 
@@ -64,5 +65,15 @@ class Helper
     {
         $controller = new Controller();
         return $controller->view($view, $data, $layout);
+    }
+
+    /**
+     * Simulate Laravel-style response() function.
+     *
+     * @return Response
+     */
+    function response(): Response
+    {
+        return new Response();
     }
 }

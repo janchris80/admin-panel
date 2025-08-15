@@ -4,17 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php echo \App\Helpers\CSRF::csrfMetaTag(); ?>
     <title><?php echo $title ?? 'Imagine Web LLC'; ?></title>
     <!-- tailwind min -->
-    <link rel="stylesheet" href="assets/css/tw.min.css">
+    <link rel="stylesheet" href="/assets/css/tw.min.css">
     <!-- fontawesome solid -->
-    <link rel="stylesheet" href="assets/fontawesome/css/fontawesome.min.css">
-    <link rel="stylesheet" href="assets/fontawesome/css/solid.min.css">
+    <link rel="stylesheet" href="/assets/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/assets/fontawesome/css/solid.min.css">
     <!-- <link rel="stylesheet" href="assets/fontawesome/css/brand.min.css"> -->
     <!-- <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"> -->
     <!-- <link rel="stylesheet" href="assets/fontawesome/css/regular.min.css"> -->
     <!-- custom css -->
-    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script src="/assets/js/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.dataTables.css" />
+
+    <script src="https://cdn.datatables.net/2.2.1/js/dataTables.js"></script>
 </head>
 
 <body class="bg-background text-foregorund font-sans antialiased">

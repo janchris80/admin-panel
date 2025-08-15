@@ -10,7 +10,7 @@ class CreateBackupsTable
     {
         $database = Database::getInstance();
         $sql = "
-            CREATE TABLE backups (
+             CREATE TABLE IF NOT EXISTS backups (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 backup_name VARCHAR(255) NOT NULL,
                 backup_data BLOB,

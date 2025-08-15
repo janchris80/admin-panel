@@ -353,7 +353,7 @@ class Request
     // Validate CSRF token automatically for POST requests
     public static function validateCsrf(): void
     {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $csrfToken = $_POST['_csrf_token'] ?? null;
 
             // If CSRF token is invalid, throw a CSRFException

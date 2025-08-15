@@ -10,7 +10,7 @@ class CreateMigrationPanelsTable
     {
         $database = Database::getInstance();
         $sql = "
-            CREATE TABLE migration_panels (
+             CREATE TABLE IF NOT EXISTS migration_panels (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 panel_name VARCHAR(255) NOT NULL,
                 status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',

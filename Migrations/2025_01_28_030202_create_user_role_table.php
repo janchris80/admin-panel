@@ -10,7 +10,7 @@ class CreateUserRoleTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE user_role (
+             CREATE TABLE IF NOT EXISTS user_role (
                 user_id INT NOT NULL,
                 role_id INT NOT NULL,
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,

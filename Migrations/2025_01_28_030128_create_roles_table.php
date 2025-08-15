@@ -10,7 +10,7 @@ class CreateRolesTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE roles (
+             CREATE TABLE IF NOT EXISTS roles (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 name VARCHAR(255) NOT NULL UNIQUE,
                 description TEXT NULL,

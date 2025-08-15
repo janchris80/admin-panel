@@ -5,7 +5,7 @@
       <ul class="flex-1 space-y-2.5 font-medium">
          <li class="border-b mb-4">
             <a href="/" class="sm:py-6 py-4 grid place-items-center">
-                <img src="assets/images/logo.png" alt="Imagine Web's Logo">
+                <img src="/assets/images/logo.png" alt="Imagine Web's Logo">
             </a>
          </li>
          <li class="ms:px-6 px-4">

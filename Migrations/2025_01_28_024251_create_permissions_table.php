@@ -10,7 +10,7 @@ class CreatePermissionsTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE permissions (
+             CREATE TABLE IF NOT EXISTS permissions (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 name VARCHAR(255) NOT NULL UNIQUE,
                 description TEXT NULL,

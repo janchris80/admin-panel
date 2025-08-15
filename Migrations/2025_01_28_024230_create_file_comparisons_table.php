@@ -10,7 +10,7 @@ class CreateFileComparisonsTable
     {
         $database = Database::getInstance();
         $sql = '
-            CREATE TABLE file_comparisons (
+             CREATE TABLE IF NOT EXISTS file_comparisons (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 file_id INT NOT NULL,
                 comparison_result TEXT,

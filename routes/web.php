@@ -10,6 +10,7 @@ use App\Controllers\NotificationController;
 use App\Controllers\PermissionController;
 use App\Controllers\ServerController;
 use App\Controllers\SystemSearchController;
+use App\Controllers\UserController;
 use App\Middleware\AdminMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\DevMiddleware;
@@ -40,6 +41,12 @@ return function (Router $router) {
         $router->get('/logout', AuthController::class, 'logout');
 
         $router->get('/server/{id}/stats', ServerController::class, 'showStats');
+        $router->get('/server/{id}/stream-stats', ServerController::class, 'streamStats');
+
+        $router->get('/server/dis', ServerController::class, 'dis');
+        $router->get('/server/{server_id}/edit/{ip}/update', ServerController::class, 'test');
+
+        $router->post('/api/user', UserController::class, 'getUsers');
 
         $router->group(['middleware' => [AdminMiddleware::class]], function (Router $router) {
             //
