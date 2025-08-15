@@ -22,27 +22,158 @@ class Role extends Model
         return $result ? new static($result) : null;
     }
 
-    public static function getSystemRoles(): array
+    public function getPermissions(): array
     {
-        $results = static::query()->where('is_system', '=', 1)->get();
-        $roles = [];
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT p.* 
+            FROM permissions p 
+            JOIN role_permissions rp ON p.id = rp.permission_id 
+            WHERE rp.role_id = ?
+        ");
+        $stmt->execute([$this->id]);
+        $results = $stmt->fetchAll();
         
+        $permissions = [];
         foreach ($results as $result) {
-            $roles[] = new static($result);
+            $permissions[] = new Permission($result);
         }
-        
-        return $roles;
+        return $permissions;
     }
 
-    public static function getCustomRoles(): array
+    public function getUsers(): array
     {
-        $results = static::query()->where('is_system', '=', 0)->get();
-        $roles = [];
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT u.* 
+            FROM users u 
+            JOIN user_roles ur ON u.id = ur.user_id 
+            WHERE ur.role_id = ?
+        ");
+        $stmt->execute([$this->id]);
+        $results = $stmt->fetchAll();
         
+        $users = [];
         foreach ($results as $result) {
-            $roles[] = new static($result);
+            $users[] = new User($result);
+        }
+        return $users;
+    }
+
+    public function getPermissionCount(): int
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT COUNT(*) as count 
+            FROM role_permissions 
+            WHERE role_id = ?
+        ");
+        $stmt->execute([$this->id]);
+        $result = $stmt->fetch();
+        return $result['count'];
+    }
+
+    public function getUserCount(): int
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT COUNT(*) as count 
+            FROM user_roles 
+            WHERE role_id = ?
+        ");
+        $stmt->execute([$this->id]);
+        $result = $stmt->fetch();
+        return $result['count'];
+    }
+
+    public function hasPermission(int $permissionId): bool
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            SELECT COUNT(*) as count 
+            FROM role_permissions 
+            WHERE role_id = ? AND permission_id = ?
+        ");
+        $stmt->execute([$this->id, $permissionId]);
+        $result = $stmt->fetch();
+        return $result['count'] > 0;
+    }
+
+    public function assignPermission(int $permissionId): bool
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            INSERT OR IGNORE INTO role_permissions (role_id, permission_id, created_at, updated_at) 
+            VALUES (?, ?, ?, ?)
+        ");
+        
+        $now = date('Y-m-d H:i:s');
+        return $stmt->execute([$this->id, $permissionId, $now, $now]);
+    }
+
+    public function removePermission(int $permissionId): bool
+    {
+        $db = \Core\Database::getConnection();
+        $stmt = $db->prepare("
+            DELETE FROM role_permissions 
+            WHERE role_id = ? AND permission_id = ?
+        ");
+        return $stmt->execute([$this->id, $permissionId]);
+    }
+
+    public function syncPermissions(array $permissionIds): bool
+    {
+        $db = \Core\Database::getConnection();
+        
+        try {
+            // Start transaction
+            $db->beginTransaction();
+            
+            // Remove all existing permissions
+            $stmt = $db->prepare("DELETE FROM role_permissions WHERE role_id = ?");
+            $stmt->execute([$this->id]);
+            
+            // Add new permissions
+            if (!empty($permissionIds)) {
+                $stmt = $db->prepare("
+                    INSERT INTO role_permissions (role_id, permission_id, created_at, updated_at) 
+                    VALUES (?, ?, ?, ?)
+                ");
+                
+                $now = date('Y-m-d H:i:s');
+                foreach ($permissionIds as $permissionId) {
+                    $stmt->execute([$this->id, $permissionId, $now, $now]);
+                }
+            }
+            
+            // Commit transaction
+            $db->commit();
+            return true;
+            
+        } catch (\Exception $e) {
+            // Rollback on error
+            $db->rollBack();
+            throw $e;
+        }
+    }
+
+    public function isSystemRole(): bool
+    {
+        return (bool)$this->is_system;
+    }
+
+    public function canBeDeleted(): bool
+    {
+        // System roles cannot be deleted
+        if ($this->isSystemRole()) {
+            return false;
         }
         
-        return $roles;
+        // Roles with assigned users cannot be deleted
+        if ($this->getUserCount() > 0) {
+            return false;
+        }
+        
+        return true;
     }
 }

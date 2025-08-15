@@ -2,8 +2,9 @@
 
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
-use App\Controllers\PermissionController;
 use App\Controllers\UserController;
+use App\Controllers\PermissionController;
+use App\Controllers\RoleController;
 
 return function (Core\Router $router) {
     // Debug logging to local file
@@ -43,8 +44,17 @@ return function (Core\Router $router) {
     $router->post('/permissions/{id}', PermissionController::class, 'update');
     $router->get('/permissions/{id}/delete', PermissionController::class, 'delete');
 
+    // Role Management Routes
+    $router->get('/roles', RoleController::class, 'index');
+    $router->get('/roles/create', RoleController::class, 'create');
+    $router->post('/roles', RoleController::class, 'store');
+    $router->get('/roles/{id}', RoleController::class, 'show');
+    $router->get('/roles/{id}/edit', RoleController::class, 'edit');
+    $router->post('/roles/{id}', RoleController::class, 'update');
+    $router->get('/roles/{id}/delete', RoleController::class, 'delete');
+
     // Debug logging
-    file_put_contents($logFile, "[$timestamp] Routes: User and Permission routes registered\n", FILE_APPEND | LOCK_EX);
+    file_put_contents($logFile, "[$timestamp] Routes: User, Permission, and Role routes registered\n", FILE_APPEND | LOCK_EX);
 
     // Placeholder routes for other features (will be implemented later)
     $router->get('/servers', function () {
@@ -58,9 +68,6 @@ return function (Core\Router $router) {
     });
     $router->get('/system-search', function () {
         return "System Search - Coming Soon!";
-    });
-    $router->get('/roles', function () {
-        return "Role Management - Coming Soon!";
     });
     $router->get('/migration-panel', function () {
         return "Migration Panel - Coming Soon!";
