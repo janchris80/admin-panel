@@ -50,7 +50,12 @@ class TableBuilder
 
     public function id(string $name = 'id'): self
     {
-        $this->columns[] = "$name INTEGER PRIMARY KEY AUTOINCREMENT";
+        $connection = Database::getConnectionType();
+        if ($connection === 'sqlite') {
+            $this->columns[] = "$name INTEGER PRIMARY KEY AUTOINCREMENT";
+        } else {
+            $this->columns[] = "$name INT AUTO_INCREMENT PRIMARY KEY";
+        }
         $this->lastColumn = $name;
         return $this;
     }
@@ -78,7 +83,12 @@ class TableBuilder
 
     public function boolean(string $name): self
     {
-        $this->columns[] = "$name BOOLEAN";
+        $connection = Database::getConnectionType();
+        if ($connection === 'sqlite') {
+            $this->columns[] = "$name BOOLEAN";
+        } else {
+            $this->columns[] = "$name TINYINT(1)";
+        }
         $this->lastColumn = $name;
         return $this;
     }
