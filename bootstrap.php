@@ -24,3 +24,6 @@ if (Env::get('APP_DEBUG', 'false') === 'true') {
     error_reporting(0);
     ini_set('display_errors', 0);
 }
+
+// Initialize error handler
+Core\ErrorHandler::init();

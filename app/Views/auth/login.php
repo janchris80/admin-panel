@@ -4,7 +4,8 @@ $active = 'login';
 
 <div class="space-y-6">
     <!-- Login Form -->
-    <form method="POST" action="/login" class="space-y-6">
+                <form method="POST" action="/login" class="space-y-6">
+                <?= \App\Helpers\CSRF::getTokenField() ?>
         <div class="space-y-4">
             <!-- Email Field -->
             <div>

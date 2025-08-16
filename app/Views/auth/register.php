@@ -4,7 +4,8 @@ $active = 'register';
 
 <div class="space-y-6">
     <!-- Register Form -->
-    <form method="POST" action="/register" class="space-y-6">
+                <form method="POST" action="/register" class="p-6 space-y-6">
+                <?= \App\Helpers\CSRF::getTokenField() ?>
         <div class="space-y-4">
             <!-- First Name Field -->
             <div>

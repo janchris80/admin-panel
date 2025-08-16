@@ -6,6 +6,7 @@ use App\Controllers\PermissionController;
 use App\Controllers\RoleController;
 use App\Controllers\UserController;
 use App\Controllers\UserRoleController;
+use App\Controllers\Api\UserApiController;
 
 return function (Core\Router $router) {
     // Debug logging to local file
@@ -56,9 +57,19 @@ return function (Core\Router $router) {
     $router->post('/user-role/assign', UserRoleController::class, 'assignRole');
     $router->post('/user-role/remove', UserRoleController::class, 'removeRole');
     $router->post('/user-role/bulk-assign', UserRoleController::class, 'bulkAssign');
-    $router->post('/user-role/{id}/sync', UserRoleController::class, 'syncRoles');
+         $router->post('/user-role/{id}/sync', UserRoleController::class, 'syncRoles');
 
-    // Placeholder routes for other features (will be implemented later)
+     // API Routes for AJAX requests
+     $router->get('/api/users', UserApiController::class, 'index');
+     $router->get('/api/users/{id}', UserApiController::class, 'show');
+     $router->post('/api/users', UserApiController::class, 'store');
+     $router->post('/api/users/{id}', UserApiController::class, 'update');
+     $router->get('/api/users/{id}/delete', UserApiController::class, 'destroy');
+     $router->get('/api/users/{id}/roles', UserApiController::class, 'getRoles');
+     $router->get('/api/roles', UserApiController::class, 'getAvailableRoles');
+     $router->post('/api/users/bulk-assign-roles', UserApiController::class, 'bulkAssignRoles');
+
+     // Placeholder routes for other features (will be implemented later)
     $router->get('/servers', function () {
         return "Server Management - Coming Soon!";
     });

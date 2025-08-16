@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?= \App\Helpers\CSRF::generateToken() ?>">
     <title><?= $title ?? 'Login | Admin Panel' ?></title>
     
     <!-- Tailwind CSS -->
@@ -76,6 +77,12 @@
             </div>
         </div>
     </div>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Custom API Helper -->
+    <script src="/assets/js/api.js"></script>
     
     <!-- Notification Container -->
     <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-2"></div>

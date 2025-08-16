@@ -22,6 +22,7 @@ $active = 'roles';
         </div>
         
         <form method="POST" action="/roles" class="p-6 space-y-6">
+            <?= \App\Helpers\CSRF::getTokenField() ?>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Name Field -->
                 <div>

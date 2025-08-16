@@ -8,6 +8,7 @@ use Core\Controller;
 use Core\Session;
 use App\Helpers\Notification;
 use App\Helpers\PermissionHelper;
+use App\Helpers\CSRF;
 
 class UserController extends Controller
 {
@@ -57,6 +58,14 @@ class UserController extends Controller
 
         // Check permission
         PermissionHelper::requirePermission('users.create');
+
+        // Verify CSRF token
+        try {
+            CSRF::requireToken();
+        } catch (\Exception $e) {
+            Notification::error('Security validation failed');
+            $this->redirect('/users/create');
+        }
 
         // Validate input
         $firstName = $_POST['first_name'] ?? '';
@@ -142,6 +151,14 @@ class UserController extends Controller
         if (!$user) {
             Notification::error('User not found');
             $this->redirect('/users');
+        }
+
+        // Verify CSRF token
+        try {
+            CSRF::requireToken();
+        } catch (\Exception $e) {
+            Notification::error('Security validation failed');
+            $this->redirect("/users/{$id}/edit");
         }
 
         // Validate input

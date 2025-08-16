@@ -22,6 +22,7 @@ $active = 'users';
         </div>
         
         <form method="POST" action="/users" class="p-6 space-y-6">
+            <?= \App\Helpers\CSRF::getTokenField() ?>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- First Name Field -->
                 <div>

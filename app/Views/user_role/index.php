@@ -98,6 +98,7 @@ $active = 'user_role';
             <h3 class="text-lg font-medium text-gray-900 mt-4 text-center">Bulk Assign Role</h3>
             
             <form method="POST" action="/user-role/bulk-assign" class="mt-4">
+                <?= \App\Helpers\CSRF::getTokenField() ?>
                 <div class="mb-4">
                     <label for="role_id" class="block text-sm font-medium text-gray-700 mb-2">Select Role</label>
                     <select id="role_id" name="role_id" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
