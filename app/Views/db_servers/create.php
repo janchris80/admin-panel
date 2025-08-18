@@ -46,7 +46,7 @@ $active = 'db_servers';
                         <?php
                         foreach ($physicalServers as $server): ?>
                             <option value="<?= $server->id ?>" <?= ($_POST['physical_server_id'] ?? '') == $server->id ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($server->name) ?> (<?= htmlspecialchars($server->host) ?>)
+                                <?= ($server->name) ?> (<?= ($server->host) ?>)
                             </option>
                         <?php
                         endforeach; ?>

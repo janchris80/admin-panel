@@ -4,6 +4,7 @@ use App\Controllers\Api\UserApiController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\DbServerController;
+use App\Controllers\MigrationPanelController;
 use App\Controllers\PermissionController;
 use App\Controllers\RoleController;
 use App\Controllers\ServerController;
@@ -108,6 +109,13 @@ return function (Core\Router $router) {
     $router->get('/db-servers/{id}/backup', DbServerController::class, 'backup');
     $router->post('/db-servers/{id}/status', DbServerController::class, 'updateStatus');
     $router->get('/db-servers/dashboard', DbServerController::class, 'dashboard');
+
+    // Migration Panel Routes
+    $router->get('/migration-panel', MigrationPanelController::class, 'index'); // redirect to /files
+    $router->get('/migration-panel/files', MigrationPanelController::class, 'files');
+    $router->get('/migration-panel/database', MigrationPanelController::class, 'database');
+    $router->get('/migration-panel/settings', MigrationPanelController::class, 'settings');
+    $router->get('/migration-panel/logs', MigrationPanelController::class, 'logs');
 
     // Placeholder routes for other features (will be implemented later)
     $router->get('/notifications', function () {

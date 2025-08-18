@@ -140,13 +140,47 @@ $active = $active ?? 'dashboard';
             endif; ?>
 
             <?php
-            if (PermissionHelper::hasPermission('system.admin')): ?>
+            if (PermissionHelper::hasPermission('migration.access')): ?>
                 <li class="px-4">
-                    <a href="/migration-panel"
-                       class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "migration_panel" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
-                        <i class="fas fa-database w-5 h-5 mr-3 <?= $active === "migration_panel" ? "text-blue-600" : "text-gray-500" ?>"></i>
+                    <button class="flex items-center w-full py-3 px-3 rounded-lg group transition-all duration-200 <?= str_starts_with(
+                        $active,
+                        'migration_'
+                    ) ? "bg-blue-100 text-blue-700" : "text-gray-700 hover:bg-gray-100" ?>"
+                            onclick="toggleMigrationMenu()">
+                        <i class="fas fa-exchange-alt w-5 h-5 mr-3 <?= str_starts_with(
+                            $active,
+                            'migration_'
+                        ) ? "text-blue-600" : "text-gray-500" ?>"></i>
                         <span class="font-medium">Migration Panel</span>
-                    </a>
+                        <i class="fas fa-chevron-right ml-auto transform transition-transform <?= str_starts_with(
+                            $active,
+                            'migration_'
+                        ) ? "rotate-90" : "" ?>" id="migration-chevron"></i>
+                    </button>
+
+                    <div id="migration-submenu"
+                         class="<?= str_starts_with($active, 'migration_') ? '' : 'hidden' ?> ml-8 mt-2 space-y-1">
+                        <a href="/migration-panel/files"
+                           class="flex items-center py-2 px-3 rounded-lg text-sm <?= $active === "migration_files" ? "bg-blue-100 text-blue-700" : "text-gray-600 hover:bg-gray-100" ?>">
+                            <i class="fas fa-file-code w-4 h-4 mr-2"></i>
+                            Files
+                        </a>
+                        <a href="/migration-panel/database"
+                           class="flex items-center py-2 px-3 rounded-lg text-sm <?= $active === "migration_database" ? "bg-blue-100 text-blue-700" : "text-gray-600 hover:bg-gray-100" ?>">
+                            <i class="fas fa-database w-4 h-4 mr-2"></i>
+                            Database
+                        </a>
+                        <a href="/migration-panel/settings"
+                           class="flex items-center py-2 px-3 rounded-lg text-sm <?= $active === "migration_settings" ? "bg-blue-100 text-blue-700" : "text-gray-600 hover:bg-gray-100" ?>">
+                            <i class="fas fa-cog w-4 h-4 mr-2"></i>
+                            Settings
+                        </a>
+                        <a href="/migration-panel/logs"
+                           class="flex items-center py-2 px-3 rounded-lg text-sm <?= $active === "migration_logs" ? "bg-blue-100 text-blue-700" : "text-gray-600 hover:bg-gray-100" ?>">
+                            <i class="fas fa-list w-4 h-4 mr-2"></i>
+                            Logs
+                        </a>
+                    </div>
                 </li>
 
                 <li class="px-4">
@@ -165,4 +199,14 @@ $active = $active ?? 'dashboard';
                 echo date('Y'); ?> Admin Panel</p>
         </div>
     </div>
+
+    <script>
+        function toggleMigrationMenu() {
+            const submenu = document.getElementById('migration-submenu');
+            const chevron = document.getElementById('migration-chevron');
+
+            submenu.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-90');
+        }
+    </script>
 </aside>
