@@ -6,7 +6,7 @@ class Controller
 {
     public function view(string $view, array $data = [], string $layout = 'layouts/base'): string
     {
-        $viewPath = "../app/Views/" . str_replace('.', '/', $view) . ".php";
+        $viewPath = __DIR__ . "/../app/Views/" . str_replace('.', '/', $view) . ".php";
         
         if (!file_exists($viewPath)) {
             return "View file '$view' not found at: $viewPath";
@@ -25,7 +25,7 @@ class Controller
 
         // If layout is specified, wrap content in layout
         if ($layoutToUse) {
-            $layoutPath = "../app/Views/" . str_replace('.', '/', $layoutToUse) . ".php";
+            $layoutPath = __DIR__ . "/../app/Views/" . str_replace('.', '/', $layoutToUse) . ".php";
             
             if (file_exists($layoutPath)) {
                 ob_start();

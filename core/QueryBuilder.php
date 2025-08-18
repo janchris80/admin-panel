@@ -29,8 +29,32 @@ class QueryBuilder
 
     public function where(string $column, string $operator, $value): self
     {
-        $this->where[] = "$column $operator ?";
-        $this->params[] = $value;
+        // Handle IS NULL and IS NOT NULL cases
+        if (strtoupper($operator) === 'IS' && $value === null) {
+            $this->where[] = "$column IS NULL";
+        } elseif (strtoupper($operator) === 'IS NOT' && $value === null) {
+            $this->where[] = "$column IS NOT NULL";
+        } elseif (strtoupper($operator) === 'IS' && $value !== null) {
+            // Handle IS with non-null values (treat as equals)
+            $this->where[] = "$column = ?";
+            $this->params[] = $value;
+        } else {
+            // Normal parameterized query
+            $this->where[] = "$column $operator ?";
+            $this->params[] = $value;
+        }
+        return $this;
+    }
+
+    public function whereNull(string $column): self
+    {
+        $this->where[] = "$column IS NULL";
+        return $this;
+    }
+
+    public function whereNotNull(string $column): self
+    {
+        $this->where[] = "$column IS NOT NULL";
         return $this;
     }
 
@@ -78,27 +102,27 @@ class QueryBuilder
     public function count(): int
     {
         $sql = "SELECT COUNT(*) as count FROM {$this->table}";
-        
+
         if (!empty($this->where)) {
             $sql .= " WHERE " . implode(' AND ', $this->where);
         }
-        
+
         $stmt = $this->connection->prepare($sql);
         $stmt->execute($this->params);
         $result = $stmt->fetch();
-        return (int) $result['count'];
+        return (int)$result['count'];
     }
 
     public function insert(array $data): int
     {
         $columns = implode(', ', array_keys($data));
         $placeholders = implode(', ', array_fill(0, count($data), '?'));
-        
+
         $sql = "INSERT INTO {$this->table} ($columns) VALUES ($placeholders)";
         $stmt = $this->connection->prepare($sql);
         $stmt->execute(array_values($data));
-        
-        return (int) $this->connection->lastInsertId();
+
+        return (int)$this->connection->lastInsertId();
     }
 
     public function update(array $data): int
@@ -107,53 +131,53 @@ class QueryBuilder
         foreach (array_keys($data) as $column) {
             $set[] = "$column = ?";
         }
-        
+
         $sql = "UPDATE {$this->table} SET " . implode(', ', $set);
-        
+
         if (!empty($this->where)) {
             $sql .= " WHERE " . implode(' AND ', $this->where);
         }
-        
+
         $stmt = $this->connection->prepare($sql);
         $stmt->execute(array_merge(array_values($data), $this->params));
-        
+
         return $stmt->rowCount();
     }
 
     public function delete(): int
     {
         $sql = "DELETE FROM {$this->table}";
-        
+
         if (!empty($this->where)) {
             $sql .= " WHERE " . implode(' AND ', $this->where);
         }
-        
+
         $stmt = $this->connection->prepare($sql);
         $stmt->execute($this->params);
-        
+
         return $stmt->rowCount();
     }
 
     private function buildSelectQuery(): string
     {
         $sql = "SELECT " . implode(', ', $this->select) . " FROM {$this->table}";
-        
+
         if (!empty($this->where)) {
             $sql .= " WHERE " . implode(' AND ', $this->where);
         }
-        
+
         if ($this->orderBy) {
             $sql .= " " . $this->orderBy;
         }
-        
+
         if ($this->limit > 0) {
             $sql .= " LIMIT {$this->limit}";
-            
+
             if ($this->offset > 0) {
                 $sql .= " OFFSET {$this->offset}";
             }
         }
-        
+
         return $sql;
     }
 

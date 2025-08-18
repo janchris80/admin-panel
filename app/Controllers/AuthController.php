@@ -11,6 +11,11 @@ class AuthController extends Controller
 {
     public function showLoginForm(): string
     {
+        // Check if user is logged in
+        if (Session::has('user')) {
+            $this->redirect('/');
+        }
+        
         return $this->view('auth.login', [
             'title' => 'Login | Admin Panel',
             'layout' => 'layouts/login'

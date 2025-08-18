@@ -1,12 +1,13 @@
 <?php
 
+use App\Controllers\Api\UserApiController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\PermissionController;
 use App\Controllers\RoleController;
+use App\Controllers\ServerController;
 use App\Controllers\UserController;
 use App\Controllers\UserRoleController;
-use App\Controllers\Api\UserApiController;
 
 return function (Core\Router $router) {
     // Debug logging to local file
@@ -59,20 +60,29 @@ return function (Core\Router $router) {
     $router->post('/user-role/bulk-assign', UserRoleController::class, 'bulkAssign');
          $router->post('/user-role/{id}/sync', UserRoleController::class, 'syncRoles');
 
-     // API Routes for AJAX requests
-     $router->get('/api/users', UserApiController::class, 'index');
-     $router->get('/api/users/{id}', UserApiController::class, 'show');
-     $router->post('/api/users', UserApiController::class, 'store');
-     $router->post('/api/users/{id}', UserApiController::class, 'update');
-     $router->get('/api/users/{id}/delete', UserApiController::class, 'destroy');
-     $router->get('/api/users/{id}/roles', UserApiController::class, 'getRoles');
-     $router->get('/api/roles', UserApiController::class, 'getAvailableRoles');
-     $router->post('/api/users/bulk-assign-roles', UserApiController::class, 'bulkAssignRoles');
+    // API Routes for AJAX requests
+    $router->get('/api/users', UserApiController::class, 'index');
+    $router->get('/api/users/{id}', UserApiController::class, 'show');
+    $router->post('/api/users', UserApiController::class, 'store');
+    $router->post('/api/users/{id}', UserApiController::class, 'update');
+    $router->get('/api/users/{id}/delete', UserApiController::class, 'destroy');
+    $router->get('/api/users/{id}/roles', UserApiController::class, 'getRoles');
+    $router->get('/api/roles', UserApiController::class, 'getAvailableRoles');
+    $router->post('/api/users/bulk-assign-roles', UserApiController::class, 'bulkAssignRoles');
 
-     // Placeholder routes for other features (will be implemented later)
-    $router->get('/servers', function () {
-        return "Server Management - Coming Soon!";
-    });
+    // Server Management Routes
+    $router->get('/servers', ServerController::class, 'index');
+    $router->get('/servers/create', ServerController::class, 'create');
+    $router->post('/servers', ServerController::class, 'store');
+    $router->get('/servers/{id}', ServerController::class, 'show');
+    $router->get('/servers/{id}/edit', ServerController::class, 'edit');
+    $router->post('/servers/{id}', ServerController::class, 'update');
+    $router->get('/servers/{id}/delete', ServerController::class, 'delete');
+    $router->get('/servers/{id}/ping', ServerController::class, 'ping');
+    $router->post('/servers/{id}/status', ServerController::class, 'updateStatus');
+    $router->get('/servers/dashboard', ServerController::class, 'dashboard');
+
+    // Placeholder routes for other features (will be implemented later)
     $router->get('/file-comparison', function () {
         return "File Comparison - Coming Soon!";
     });

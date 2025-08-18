@@ -1,5 +1,7 @@
 <?php
+
 use App\Helpers\PermissionHelper;
+
 $active = $active ?? 'dashboard';
 ?>
 
@@ -34,8 +36,8 @@ $active = $active ?? 'dashboard';
          <li class="px-4">
             <a href="/servers" class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "servers" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
                <i class="fas fa-server w-5 h-5 mr-3 <?= $active === "servers" ? "text-blue-600" : "text-gray-500" ?>"></i>
-               <span class="font-medium">Servers</span>
-               <span class="ml-auto inline-flex items-center justify-center w-5 h-5 text-xs font-bold rounded-full bg-red-500 text-white">1</span>
+                <span class="font-medium">Servers</span>
+                <!--<span class="ml-auto inline-flex items-center justify-center w-5 h-5 text-xs font-bold rounded-full bg-red-500 text-white">1</span>-->
             </a>
          </li>
          <?php endif; ?>

@@ -1,15 +1,15 @@
 <?php
 
-require_once '../autoload.php';
-require_once '../bootstrap.php';
+require_once __DIR__ . '/../autoload.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 use Core\Router;
 
 try {
     $router = new Router();
-    
+
     // Load routes
-    $routes = require_once '../routes/web.php';
+    $routes = require_once __DIR__ . '/../routes/web.php';
     if (is_callable($routes)) {
         $routes($router);
     }
