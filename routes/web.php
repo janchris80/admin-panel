@@ -6,6 +6,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\PermissionController;
 use App\Controllers\RoleController;
 use App\Controllers\ServerController;
+use App\Controllers\SystemController;
 use App\Controllers\UserController;
 use App\Controllers\UserRoleController;
 
@@ -58,7 +59,7 @@ return function (Core\Router $router) {
     $router->post('/user-role/assign', UserRoleController::class, 'assignRole');
     $router->post('/user-role/remove', UserRoleController::class, 'removeRole');
     $router->post('/user-role/bulk-assign', UserRoleController::class, 'bulkAssign');
-         $router->post('/user-role/{id}/sync', UserRoleController::class, 'syncRoles');
+    $router->post('/user-role/{id}/sync', UserRoleController::class, 'syncRoles');
 
     // API Routes for AJAX requests
     $router->get('/api/users', UserApiController::class, 'index');
@@ -80,7 +81,18 @@ return function (Core\Router $router) {
     $router->get('/servers/{id}/delete', ServerController::class, 'delete');
     $router->get('/servers/{id}/ping', ServerController::class, 'ping');
     $router->post('/servers/{id}/status', ServerController::class, 'updateStatus');
-    $router->get('/servers/dashboard', ServerController::class, 'dashboard');
+
+    // System Management Routes
+    $router->get('/systems', SystemController::class, 'index');
+    $router->get('/systems/create', SystemController::class, 'create');
+    $router->post('/systems', SystemController::class, 'store');
+    $router->get('/systems/{id}', SystemController::class, 'show');
+    $router->get('/systems/{id}/edit', SystemController::class, 'edit');
+    $router->post('/systems/{id}', SystemController::class, 'update');
+    $router->get('/systems/{id}/delete', SystemController::class, 'delete');
+    $router->get('/systems/{id}/integrity-check', SystemController::class, 'checkIntegrity');
+    $router->get('/systems/{id}/health-check', SystemController::class, 'healthCheck');
+    $router->post('/systems/{id}/status', SystemController::class, 'updateStatus');
 
     // Placeholder routes for other features (will be implemented later)
     $router->get('/file-comparison', function () {

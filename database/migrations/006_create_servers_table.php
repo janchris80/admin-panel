@@ -40,9 +40,8 @@ class CreateServersTable extends Migration
             $table->integer('uptime_seconds')->default(0); // Server uptime in seconds
 
             // Timestamps
-            $table->timestamp('created_at');
-            $table->timestamp('updated_at');
-            $table->timestamp('deleted_at')->nullable(); // Soft delete support
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

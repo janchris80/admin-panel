@@ -84,9 +84,20 @@ class TableBuilder
         return $this;
     }
 
-    public function timestamp(string $name): self
+    public function timestamp(string $name, bool $useCurrent = false, bool $onUpdateCurrent = false): self
     {
-        $this->columns[] = "$name TIMESTAMP DEFAULT CURRENT_TIMESTAMP";
+        $col = "$name TIMESTAMP";
+        if ($useCurrent) {
+            $col .= " DEFAULT CURRENT_TIMESTAMP";
+        }
+        if ($onUpdateCurrent) {
+            // MySQL: DEFAULT must exist before ON UPDATE; add DEFAULT CURRENT_TIMESTAMP if none
+            if (!$useCurrent) {
+                $col .= " DEFAULT CURRENT_TIMESTAMP";
+            }
+            $col .= " ON UPDATE CURRENT_TIMESTAMP";
+        }
+        $this->columns[] = $col;
         $this->lastColumn = $name;
         return $this;
     }
@@ -171,6 +182,27 @@ class TableBuilder
                 $this->columns[] = "INDEX idx_{$this->lastColumn} ({$this->lastColumn})";
             }
         }
+        return $this;
+    }
+
+    public function timestamps(): self
+    {
+        $this->timestamp('created_at', true);
+        $this->timestamp('updated_at', true, true);
+        return $this;
+    }
+
+    public function softDeletes(string $name = 'deleted_at'): self
+    {
+        $this->columns[] = "$name TIMESTAMP NULL DEFAULT NULL";
+        $this->lastColumn = $name;
+        return $this;
+    }
+
+    public function datetime(string $name): self
+    {
+        $this->columns[] = "$name DATETIME";
+        $this->lastColumn = $name;
         return $this;
     }
 }

@@ -15,10 +15,30 @@ class QueryBuilder
     private int $limit = 0;
     private int $offset = 0;
 
-    public function __construct(string $table)
+    private ?string $modelClass = null;
+    private bool $returnModels = false;
+
+    public function __construct(string $table, ?string $modelClass = null)
     {
         $this->connection = Database::getConnection();
         $this->table = $table;
+        $this->modelClass = $modelClass;
+        $this->returnModels = $modelClass !== null;
+    }
+
+    public function asArray(): self
+    {
+        $this->returnModels = false;
+        return $this;
+    }
+
+    public function asModels(): self
+    {
+        if ($this->modelClass === null) {
+            throw new \RuntimeException('No model class bound to this query.');
+        }
+        $this->returnModels = true;
+        return $this;
     }
 
     public function select(array $columns = ['*']): self
@@ -89,7 +109,14 @@ class QueryBuilder
         $sql = $this->buildSelectQuery();
         $stmt = $this->connection->prepare($sql);
         $stmt->execute($this->params);
-        return $stmt->fetchAll();
+        $rows = $stmt->fetchAll(); // associative arrays
+
+        if ($this->returnModels && $this->modelClass) {
+            $class = $this->modelClass;
+            return array_map(fn($row) => new $class($row), $rows);
+        }
+
+        return $rows; // raw arrays
     }
 
     public function first()

@@ -33,25 +33,17 @@ abstract class Model
     public static function query(): QueryBuilder
     {
         $instance = new static();
-        return new QueryBuilder($instance->table);
+        return new QueryBuilder($instance->table, static::class);
     }
 
     public static function all(): array
     {
-        $results = static::query()->get();
-        $models = [];
-        
-        foreach ($results as $result) {
-            $models[] = new static($result);
-        }
-        
-        return $models;
+        return static::query()->get();
     }
 
     public static function find(int $id)
     {
-        $result = static::query()->where('id', '=', $id)->first();
-        return $result ? new static($result) : null;
+        return static::query()->where('id', '=', $id)->first();
     }
 
     public static function where(string $column, string $operator, $value): QueryBuilder
