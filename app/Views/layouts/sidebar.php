@@ -56,6 +56,14 @@ $active = $active ?? 'dashboard';
                         <span class="font-medium">Systems</span>
                     </a>
                 </li>
+
+                <li class="px-4">
+                    <a href="/db-servers"
+                       class="flex items-center py-3 px-3 rounded-lg group transition-all duration-200 <?= $active === "db_servers" ? "bg-blue-100 text-blue-700 border-r-2 border-blue-600" : "text-gray-700 hover:bg-gray-100 hover:text-gray-900" ?>">
+                        <i class="fas fa-database w-5 h-5 mr-3 <?= $active === "db_servers" ? "text-blue-600" : "text-gray-500" ?>"></i>
+                        <span class="font-medium">Database Servers</span>
+                    </a>
+                </li>
             <?php
             endif; ?>
 

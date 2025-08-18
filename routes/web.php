@@ -3,6 +3,7 @@
 use App\Controllers\Api\UserApiController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
+use App\Controllers\DbServerController;
 use App\Controllers\PermissionController;
 use App\Controllers\RoleController;
 use App\Controllers\ServerController;
@@ -94,10 +95,21 @@ return function (Core\Router $router) {
     $router->get('/systems/{id}/health-check', SystemController::class, 'healthCheck');
     $router->post('/systems/{id}/status', SystemController::class, 'updateStatus');
 
+    // Database Server Management Routes
+    $router->get('/db-servers', DbServerController::class, 'index');
+    $router->get('/db-servers/create', DbServerController::class, 'create');
+    $router->post('/db-servers', DbServerController::class, 'store');
+    $router->get('/db-servers/{id}', DbServerController::class, 'show');
+    $router->get('/db-servers/{id}/edit', DbServerController::class, 'edit');
+    $router->post('/db-servers/{id}', DbServerController::class, 'update');
+    $router->get('/db-servers/{id}/delete', DbServerController::class, 'delete');
+    $router->get('/db-servers/{id}/test-connection', DbServerController::class, 'testConnection');
+    $router->get('/db-servers/{id}/integrity-check', DbServerController::class, 'checkIntegrity');
+    $router->get('/db-servers/{id}/backup', DbServerController::class, 'backup');
+    $router->post('/db-servers/{id}/status', DbServerController::class, 'updateStatus');
+    $router->get('/db-servers/dashboard', DbServerController::class, 'dashboard');
+
     // Placeholder routes for other features (will be implemented later)
-    $router->get('/file-comparison', function () {
-        return "File Comparison - Coming Soon!";
-    });
     $router->get('/notifications', function () {
         return "Notifications - Coming Soon!";
     });
