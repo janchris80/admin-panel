@@ -1,0 +1,31 @@
+#<IfModule mod_rewrite.c>
+#    Options -Indexes
+#    RewriteEngine On
+#
+#    # 1) Don’t touch URLs already beginning with /public/
+#    RewriteRule ^public/ - [L]
+#
+#    # 2) If the request maps to a real file or dir under public/, serve it
+#    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+#    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+#    RewriteRule ^(.*)$ public/$1 [L,QSA]
+#
+#    # 3) Everything else → public/index.php (your front‐controller)
+#    RewriteRule ^(.*)$ public/index.php [L,QSA]
+#</IfModule>
+
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    # 1) Don’t touch URLs already beginning with /laravel/public/
+    RewriteRule ^laravel/public/ - [L]
+
+    # 2) If the request maps to a real file or dir under /laravel/public/, serve it
+    RewriteCond %{DOCUMENT_ROOT}/laravel/%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/laravel/%{REQUEST_URI} -d
+    RewriteRule ^(.*)$ laravel/public/$1 [L,QSA]
+
+    # 3) Everything else → laravel/public/index.php (your front‐controller)
+    RewriteRule ^(.*)$ /laravel/public/index.php [L,QSA]
+</IfModule>
